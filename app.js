@@ -129,3 +129,198 @@ $$("[data-challenge-coach]").forEach(button => button.addEventListener("click", 
 $$("[data-coach-event]").forEach(button => button.addEventListener("click", () => {
   showCoachLine(button.dataset.coachEvent);
 }));
+
+
+// Playable chessboard: the player is White and the selected coach is Black.
+const boardElement = $("#chess-board");
+const statusElement = $("#chess-status");
+const turnElement = $("#game-turn");
+const resultElement = $("#game-result");
+const movesElement = $("#move-list");
+const newGameButton = $("#new-coach-game");
+const undoButton = $("#undo-coach-move");
+const flipButton = $("#flip-coach-board");
+const pieceGlyphs = {
+  w: {k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},
+  b: {k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}
+};
+const pieceValues = {p:100,n:320,b:335,r:500,q:900,k:20000};
+let chessGame = null;
+let selectedSquare = null;
+let legalTargets = [];
+let boardFlipped = false;
+let coachThinking = false;
+let gameFinished = false;
+let coachGameToken = 0;
+const coachSkill = {magnus:0,alex:18,kit:75,marco:190,unga:999};
+
+function squareName(row,col){return "abcdefgh"[col]+(8-row);}
+function evaluateForBlack(){
+  let score=0;
+  const position=chessGame.board();
+  position.forEach((rank,row)=>rank.forEach((piece,col)=>{
+    if(!piece)return;
+    const sign=piece.color==="b"?1:-1;
+    const centerBonus=(3.5-Math.abs(3.5-col))+(3.5-Math.abs(3.5-row));
+    let positional=piece.type==="p"?centerBonus*3:piece.type==="n"||piece.type==="b"?centerBonus*5:0;
+    score+=sign*(pieceValues[piece.type]+positional);
+  }));
+  if(chessGame.in_checkmate()) score+=chessGame.turn()==="w"?100000:-100000;
+  return score;
+}
+function chooseCoachMove(){
+  const moves=chessGame.moves({verbose:true});
+  if(!moves.length)return null;
+  if(activeCoach==="unga") return moves[Math.floor(Math.random()*moves.length)];
+  const scored=moves.map(move=>{
+    chessGame.move({from:move.from,to:move.to,promotion:"q"});
+    let score;
+    if(chessGame.game_over()) score=evaluateForBlack();
+    else {
+      const replies=chessGame.moves({verbose:true});
+      if(!replies.length) score=evaluateForBlack();
+      else {
+        let worstForBlack=Infinity;
+        for(const reply of replies){
+          chessGame.move({from:reply.from,to:reply.to,promotion:"q"});
+          worstForBlack=Math.min(worstForBlack,evaluateForBlack());
+          chessGame.undo();
+        }
+        score=worstForBlack;
+      }
+    }
+    chessGame.undo();
+    const noise=coachSkill[activeCoach]||0;
+    score+=(Math.random()-.5)*noise*2;
+    return {move,score};
+  });
+  scored.sort((a,b)=>b.score-a.score);
+  if(activeCoach==="marco") return scored[Math.min(scored.length-1,Math.floor(Math.random()*Math.min(8,scored.length)))].move;
+  if(activeCoach==="kit") return scored[Math.floor(Math.random()*Math.min(4,scored.length))].move;
+  return scored[0].move;
+}
+function updateMoveList(){
+  if(!movesElement)return;
+  movesElement.innerHTML="";
+  const history=chessGame.history();
+  for(let i=0;i<history.length;i+=2){
+    const li=document.createElement("li");
+    li.textContent=(Math.floor(i/2)+1)+". "+history[i]+(history[i+1]?"   "+history[i+1]:"");
+    movesElement.appendChild(li);
+  }
+}
+function renderChessBoard(){
+  if(!boardElement||!chessGame)return;
+  boardElement.innerHTML="";
+  const position=chessGame.board();
+  const rows=boardFlipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7];
+  const cols=boardFlipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7];
+  rows.forEach(row=>cols.forEach(col=>{
+    const square=squareName(row,col);
+    const piece=position[row][col];
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="chess-square "+((row+col)%2===0?"light":"dark");
+    button.setAttribute("aria-label",square+(piece?" "+(piece.color==="w"?"pezzo bianco":"pezzo nero"):""));
+    button.dataset.square=square;
+    if(selectedSquare===square)button.classList.add("selected");
+    if(legalTargets.includes(square))button.classList.add("legal-target");
+    if(piece)button.textContent=pieceGlyphs[piece.color][piece.type];
+    button.disabled=coachThinking||gameFinished||chessGame.turn()!=="w";
+    button.addEventListener("click",()=>handleBoardSquare(square));
+    boardElement.appendChild(button);
+  }));
+  turnElement.textContent=gameFinished?"Partita terminata":coachThinking?"Il coach sta pensando…":chessGame.turn()==="w"?"Tocca a te — Bianchi":"Tocca al coach — Neri";
+  updateMoveList();
+}
+function finishChessGame(){
+  gameFinished=true;
+  coachThinking=false;
+  const coachWon=chessGame.turn()==="w"&&chessGame.in_checkmate();
+  const playerWon=chessGame.turn()==="b"&&chessGame.in_checkmate();
+  if(coachWon){
+    statusElement.textContent="Scacco matto! "+coachDialogues[activeCoach].name+" vince.";
+    resultElement.textContent="Vince il coach";
+    showCoachLine("win");
+  }else if(playerWon){
+    statusElement.textContent="SCACCO MATTO! Hai sconfitto "+coachDialogues[activeCoach].name+"!";
+    resultElement.textContent="Hai vinto!";
+    showCoachLine("loss");
+  }else{
+    statusElement.textContent=chessGame.in_stalemate()?"Patta per stallo.":chessGame.in_draw()?"Partita patta.":"Partita terminata.";
+    resultElement.textContent="Patta";
+  }
+  renderChessBoard();
+}
+function handleBoardSquare(square){
+  if(!chessGame||gameFinished||coachThinking||chessGame.turn()!=="w")return;
+  const piece=chessGame.get(square);
+  if(selectedSquare&&legalTargets.includes(square)){
+    const move=chessGame.move({from:selectedSquare,to:square,promotion:"q"});
+    selectedSquare=null;legalTargets=[];
+    if(move){
+      renderChessBoard();
+      if(chessGame.in_checkmate()||chessGame.game_over()){finishChessGame();return;}
+      if(chessGame.in_check())showCoachLine("check");
+      statusElement.textContent="Hai giocato "+move.san+".";
+      window.setTimeout(playCoachTurn,350);
+    }
+    return;
+  }
+  if(piece&&piece.color==="w"){
+    selectedSquare=square;
+    legalTargets=chessGame.moves({square,verbose:true}).map(move=>move.to);
+  }else{
+    selectedSquare=null;legalTargets=[];
+  }
+  renderChessBoard();
+}
+function playCoachTurn(){
+  if(!chessGame||gameFinished||chessGame.turn()!=="b")return;
+  coachThinking=true;
+  renderChessBoard();
+  statusElement.textContent=coachDialogues[activeCoach].name+" sta scegliendo una mossa…";
+  const token=coachGameToken;
+  window.setTimeout(()=>{
+    if(token!==coachGameToken||!chessGame||gameFinished)return;
+    const move=chooseCoachMove();
+    coachThinking=false;
+    if(!move){finishChessGame();return;}
+    const played=chessGame.move({from:move.from,to:move.to,promotion:"q"});
+    renderChessBoard();
+    if(chessGame.in_checkmate()||chessGame.game_over()){finishChessGame();return;}
+    if(chessGame.in_check()){
+      showCoachLine("check");
+      statusElement.textContent=coachDialogues[activeCoach].name+" dà scacco! "+played.san;
+    }else{
+      statusElement.textContent=coachDialogues[activeCoach].name+" gioca "+played.san+". Tocca a te.";
+    }
+  },180);
+}
+function startCoachGame(){
+  if(typeof Chess!=="function"){
+    statusElement.textContent="Il motore degli scacchi non è stato caricato. Controlla la connessione e ricarica la pagina.";
+    return;
+  }
+  coachGameToken++;
+  chessGame=new Chess();
+  selectedSquare=null;legalTargets=[];coachThinking=false;gameFinished=false;boardFlipped=false;
+  resultElement.textContent="Partita nuova";
+  statusElement.textContent="Partita iniziata! Tu giochi con i Bianchi.";
+  renderChessBoard();
+}
+if(newGameButton)newGameButton.addEventListener("click",startCoachGame);
+if(undoButton)undoButton.addEventListener("click",()=>{
+  if(!chessGame||coachThinking||chessGame.history().length===0)return;
+  chessGame.undo();
+  if(chessGame.turn()==="b"&&chessGame.history().length)chessGame.undo();
+  coachGameToken++;selectedSquare=null;legalTargets=[];gameFinished=false;coachThinking=false;
+  resultElement.textContent="Mossa annullata";
+  statusElement.textContent="Mossa annullata. Tocca a te.";
+  renderChessBoard();
+});
+if(flipButton)flipButton.addEventListener("click",()=>{boardFlipped=!boardFlipped;renderChessBoard();});
+$$("[data-challenge-coach]").forEach(button=>button.addEventListener("click",()=>{
+  if(!activeCoach)return;
+  startCoachGame();
+}));
