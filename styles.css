@@ -15,3 +15,30 @@
 .challenge-events{display:flex;gap:9px;flex-wrap:wrap}
 .challenge-events button{font-size:13px}
 @media(max-width:720px){.challenge-heading{align-items:flex-start;flex-direction:column}.challenge-events button{flex:1 1 45%}}
+
+
+/* Interactive 8x8 board and game controls */
+.chess-game{margin-top:20px;padding:18px;border:1px solid #3b5578;border-radius:17px;background:#0d1929}
+.chess-game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.chess-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,560px);aspect-ratio:1;margin:0 auto;border:5px solid #263a57;border-radius:7px;overflow:hidden;box-shadow:0 12px 35px #0005}
+.chess-square{display:grid;place-items:center;min-width:0;min-height:0;padding:0;border:0;border-radius:0;font-family:"Segoe UI Symbol",serif;font-size:clamp(23px,6.2vw,48px);line-height:1;position:relative;touch-action:manipulation}
+.chess-square.light{background:#e8dfc9;color:#202b3c}
+.chess-square.dark{background:#7794a8;color:#101a28}
+.chess-square.selected{box-shadow:inset 0 0 0 4px #f3cf54}
+.chess-square.legal-target:after{content:"";position:absolute;width:24%;height:24%;border-radius:50%;background:#172b46;opacity:.5}
+.chess-square.legal-target:has(♟):after{width:90%;height:90%;background:transparent;border:5px solid #172b46}
+.chess-square:disabled{opacity:1;cursor:default}
+.chess-status{max-width:560px;margin:12px auto;color:#d4e2f5;font-weight:650;min-height:26px}
+.chess-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.chess-controls button{font-size:13px}
+.move-history{max-width:560px;margin:14px auto 0;color:#cbd9ed;font-size:13px}
+.move-history summary{cursor:pointer;font-weight:700}
+.move-history ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;max-height:160px;overflow:auto;padding-left:28px}
+.coach-phrase-controls{margin-top:14px}
+@media(max-width:520px){
+  .chess-game{padding:10px}
+  .chess-board{border-width:3px}
+  .chess-square{font-size:clamp(22px,9vw,38px)}
+  .chess-controls button{flex:1 1 42%}
+  .chess-game-top{align-items:flex-start;flex-direction:column}
+}
