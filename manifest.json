@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Chess Academy",
+  "short_name": "Chess Academy",
+  "description": "Impara, esercitati e gioca a scacchi senza limiti.",
+  "lang": "it-IT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1120",
+  "theme_color": "#111827",
+  "categories": ["education", "games"],
+  "icons": [
+    {
+      "src": "assets/chess-academy-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
