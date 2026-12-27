@@ -58,3 +58,72 @@ shareButton.addEventListener("click",async()=>{
 });
 stopButton.addEventListener("click",stopShare);
 window.addEventListener("pagehide",stopShare);
+
+// Coach challenge dialogue: user-provided phrases, grouped by match event.
+const coachDialogues = {
+  magnus: {
+    name: "Magnus Carlsen 👑",
+    opening: "Ciao! Pronto a sfidarmi?",
+    check: "Sjekke!",
+    win: "Dopo ci riuscirai.",
+    loss: "Wow! Sembra che tu sei forte, anche se ho 2200 Elo!"
+  },
+  alex: {
+    name: "Alex Laser Eyes 👁️",
+    opening: "And then he sacrifices... THE ROOOOOOK",
+    check: "Can he sack the queen?",
+    queenSacrifice: "OH OH OH HE SACKED THE QUEEN AH AH",
+    loss: "AND NOW IM TRASH"
+  },
+  kit: {
+    name: "Kit 🐱",
+    opening: "Salve. Parrebbe che i nostri destini si siano intrecciati",
+    check: "Scacco! Riuscirai a difenderti?",
+    win: "MIAAAAAAAAAAAO!",
+    loss: "Miaw! Sei troppo forte"
+  },
+  marco: {
+    name: "Marco 🎩",
+    opening: "Ciao. Ti stavo aspettando",
+    win: "Mai Arrendersi Facilmente",
+    loss: "Forse dovrò chiedere aiuto a Bobby Fisher"
+  },
+  unga: {
+    name: "Unga Bunga Tonga Bonga 🦴",
+    opening: "H₃rḗǵs h₁éḱwōs-kʷe kátum gʰnénti",
+    check: "UGA UGA UGA!",
+    win: "EH EH UGA UGA UGA",
+    loss: "UGA UGA"
+  }
+};
+const challengePanel = $("#coach-challenge");
+const challengeTitle = $("#challenge-title");
+const challengeLine = $("#challenge-line");
+const queenSacrificeButton = $("#queen-sacrifice-event");
+let activeCoach = null;
+const eventLabels = {
+  check: "Scacco al re",
+  win: "Vittoria del coach",
+  loss: "Sconfitta del coach",
+  "queen-sacrifice": "Sacrificio della regina"
+};
+function showCoachLine(event) {
+  if (!activeCoach || !challengePanel) return;
+  const coach = coachDialogues[activeCoach];
+  const field = event === "queen-sacrifice" ? "queenSacrifice" : event;
+  const phrase = coach[field];
+  challengeLine.textContent = phrase || "Frase non ancora impostata per questo coach.";
+  challengeLine.dataset.event = event;
+}
+$$("[data-challenge-coach]").forEach(button => button.addEventListener("click", () => {
+  activeCoach = button.dataset.challengeCoach;
+  const coach = coachDialogues[activeCoach];
+  challengePanel.hidden = false;
+  challengeTitle.textContent = "Sfida " + coach.name;
+  queenSacrificeButton.hidden = activeCoach !== "alex";
+  showCoachLine("opening");
+  challengePanel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}));
+$$("[data-coach-event]").forEach(button => button.addEventListener("click", () => {
+  showCoachLine(button.dataset.coachEvent);
+}));
