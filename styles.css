@@ -20,8 +20,8 @@
 /* Interactive 8x8 board and game controls */
 .chess-game{margin-top:20px;padding:18px;border:1px solid #3b5578;border-radius:17px;background:#0d1929}
 .chess-game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.chess-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,560px);aspect-ratio:1;margin:0 auto;border:5px solid #263a57;border-radius:7px;overflow:hidden;box-shadow:0 12px 35px #0005}
-.chess-square{display:grid;place-items:center;min-width:0;min-height:0;padding:0;border:0;border-radius:0;font-family:"Segoe UI Symbol",serif;font-size:clamp(23px,6.2vw,48px);line-height:1;position:relative;touch-action:manipulation}
+.chess-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:min(100%,560px);height:auto;aspect-ratio:1 / 1;margin:0 auto;border:5px solid #263a57;border-radius:7px;overflow:hidden;box-shadow:0 12px 35px #0005;align-content:stretch}
+.chess-square{display:grid;place-items:center;width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:1 / 1;padding:0;border:0;border-radius:0;font-family:"Segoe UI Symbol",serif;font-size:clamp(23px,6.2vw,48px);line-height:1;position:relative;touch-action:manipulation}
 .chess-square.light{background:#e8dfc9;color:#202b3c}
 .chess-square.dark{background:#7794a8;color:#101a28}
 .chess-square.selected{box-shadow:inset 0 0 0 4px #f3cf54}
