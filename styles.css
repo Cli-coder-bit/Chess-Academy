@@ -74,3 +74,11 @@
 .chess-board[data-theme="pink"] .chess-square.light{background:#ffe0e8;color:#512536}
 .chess-board[data-theme="pink"] .chess-square.dark{background:#c77d98;color:#351622}
 @media(max-width:520px){.board-theme-control{align-items:flex-start;flex-direction:column;gap:6px}.board-theme-control .text-input{width:100%}}
+
+/* User-selected photo background for the chessboard. */
+.chess-board[data-theme="custom"] .chess-square.light{background:rgba(255,255,255,.58);color:#182235}
+.chess-board[data-theme="custom"] .chess-square.dark{background:rgba(20,30,48,.48);color:#fff}
+.photo-upload-label{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid #3b5272;border-radius:10px;background:#1b2b44;color:#e5efff;font-size:13px;font-weight:700;cursor:pointer}
+.photo-upload-label:hover{background:#263c5c}
+.board-photo-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+@media(max-width:520px){.photo-upload-label,#remove-board-photo{width:100%;text-align:center}}
