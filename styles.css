@@ -56,3 +56,21 @@
 .achievement-card.unlocked{border-color:#47765f;background:#142b25}
 .achievement-card.unlocked .achievement-icon{background:#1d4936}
 @media(max-width:520px){.achievement-section{padding:14px}.achievement-heading{align-items:flex-start;flex-direction:column}}
+
+/* Chessboard color themes */
+.board-theme-control{width:min(100%,560px);margin:0 auto 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.board-theme-control label{font-size:13px;font-weight:750;color:#cbd9ed}
+.board-theme-control .text-input{width:auto;min-width:170px;padding:8px 11px}
+.chess-board[data-theme="classic"] .chess-square.light{background:#e8dfc9;color:#202b3c}
+.chess-board[data-theme="classic"] .chess-square.dark{background:#7794a8;color:#101a28}
+.chess-board[data-theme="green"] .chess-square.light{background:#eeeed2;color:#253321}
+.chess-board[data-theme="green"] .chess-square.dark{background:#769656;color:#172514}
+.chess-board[data-theme="blue"] .chess-square.light{background:#dcecff;color:#172c48}
+.chess-board[data-theme="blue"] .chess-square.dark{background:#648db8;color:#101d31}
+.chess-board[data-theme="wood"] .chess-square.light{background:#e8c99b;color:#49301b}
+.chess-board[data-theme="wood"] .chess-square.dark{background:#9b633d;color:#28180f}
+.chess-board[data-theme="purple"] .chess-square.light{background:#eadcf5;color:#38234d}
+.chess-board[data-theme="purple"] .chess-square.dark{background:#8965a8;color:#21142d}
+.chess-board[data-theme="pink"] .chess-square.light{background:#ffe0e8;color:#512536}
+.chess-board[data-theme="pink"] .chess-square.dark{background:#c77d98;color:#351622}
+@media(max-width:520px){.board-theme-control{align-items:flex-start;flex-direction:column;gap:6px}.board-theme-control .text-input{width:100%}}
