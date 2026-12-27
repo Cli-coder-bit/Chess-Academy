@@ -73,6 +73,7 @@ const coachDialogues = {
     opening: "And then he sacrifices... THE ROOOOOOK",
     check: "Can he sack the queen?",
     queenSacrifice: "OH OH OH HE SACKED THE QUEEN AH AH",
+    win: "ET IS AN ALIEN AND HE'S FREAKING CRAZY",
     loss: "AND NOW IM TRASH"
   },
   kit: {
@@ -85,6 +86,7 @@ const coachDialogues = {
   marco: {
     name: "Marco 🎩",
     opening: "Ciao. Ti stavo aspettando",
+    check: "Scacco!",
     win: "Mai Arrendersi Facilmente",
     loss: "Forse dovrò chiedere aiuto a Bobby Fisher"
   },
