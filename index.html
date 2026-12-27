@@ -7,6 +7,7 @@
   <meta name="description" content="Chess Academy — impara, gioca e migliora a scacchi.">
   <title>Chess Academy</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -61,12 +62,23 @@
       <section class="challenge-panel" id="coach-challenge" hidden aria-live="polite">
         <div class="challenge-heading"><div><p class="eyebrow">PARTITA DI ALLENAMENTO</p><h3 id="challenge-title">Sfida un coach</h3></div><span class="pill green">Coach selezionato</span></div>
         <p id="challenge-line" class="challenge-line">Scegli un coach per iniziare.</p>
-        <p class="muted small">In questa versione puoi provare i dialoghi con i pulsanti. Il collegamento automatico agli eventi della scacchiera arriverà con il motore delle partite.</p>
-        <div class="challenge-events">
-          <button class="secondary" data-coach-event="check">♟️ Scacco al re</button>
-          <button class="secondary" data-coach-event="win">🏆 Vittoria</button>
-          <button class="secondary" data-coach-event="loss">🫣 Sconfitta</button>
-          <button class="secondary" data-coach-event="queen-sacrifice" id="queen-sacrifice-event" hidden>👑 Sacrificio della regina</button>
+        <p class="muted small">Tu giochi con i BIANCHI. Il coach risponde con i NERI: mosse legali, scacchi e scacchi matti sono gestiti dal motore.</p>
+        <div class="chess-game">
+          <div class="chess-game-top"><strong id="game-turn">Tocca a te — Bianchi</strong><span id="game-result" class="muted small">Partita nuova</span></div>
+          <div id="chess-board" class="chess-board" role="group" aria-label="Scacchiera degli scacchi"></div>
+          <p id="chess-status" class="chess-status" aria-live="polite">Seleziona un pezzo bianco per iniziare.</p>
+          <div class="chess-controls">
+            <button class="primary" id="new-coach-game">↻ Nuova partita</button>
+            <button class="secondary" id="undo-coach-move">↶ Annulla mossa</button>
+            <button class="secondary" id="flip-coach-board">⇅ Ruota scacchiera</button>
+          </div>
+          <details class="move-history"><summary>Lista mosse</summary><ol id="move-list"></ol></details>
+        </div>
+        <div class="challenge-events coach-phrase-controls">
+          <button class="secondary" data-coach-event="check">♟️ Frase scacco</button>
+          <button class="secondary" data-coach-event="win">🏆 Frase vittoria</button>
+          <button class="secondary" data-coach-event="loss">🫣 Frase sconfitta</button>
+          <button class="secondary" data-coach-event="queen-sacrifice" id="queen-sacrifice-event" hidden>👑 Frase sacrificio regina</button>
         </div>
       </section>
       <p class="muted small">Gli Elo dei coach sono valori inventati per il gioco e non sono rating ufficiali.</p>
