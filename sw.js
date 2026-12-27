@@ -1,11 +1,12 @@
-const CACHE_NAME = "chess-academy-pwa-v1";
+const CACHE_NAME = "chess-academy-pwa-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./manifest.json",
-  "./assets/chess-academy-icon.svg"
+  "./assets/icon-192.webp",
+  "./assets/icon-512.webp"
 ];
 
 self.addEventListener("install", event => {
@@ -29,7 +30,6 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
 
-  // Cache-first per i file dell'app; la navigazione prova prima la rete.
   if (url.origin === self.location.origin) {
     if (request.mode === "navigate") {
       event.respondWith(
