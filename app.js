@@ -306,6 +306,15 @@ function handleBoardSquare(square){
   if(!chessGame||gameFinished||coachThinking||chessGame.turn()!=="w")return;
   const piece=chessGame.get(square);
   if(selectedSquare&&legalTargets.includes(square)){
+    const originPiece=chessGame.get(selectedSquare);
+    const targetPiece=chessGame.get(square);
+    // Safety guard: never allow a move onto a square occupied by a friendly piece.
+    if(!originPiece||originPiece.color!=="w"||(targetPiece&&targetPiece.color===originPiece.color)){
+      selectedSquare=null;legalTargets=[];
+      statusElement.textContent="Mossa non valida: non puoi catturare un tuo pezzo.";
+      renderChessBoard();
+      return;
+    }
     const move=chessGame.move({from:selectedSquare,to:square,promotion:"q"});
     selectedSquare=null;legalTargets=[];
     if(move){
@@ -336,6 +345,13 @@ function playCoachTurn(){
     const move=chooseCoachMove();
     coachThinking=false;
     if(!move){finishChessGame();return;}
+    const coachOrigin=chessGame.get(move.from);
+    const coachTarget=chessGame.get(move.to);
+    if(!coachOrigin||coachOrigin.color!=="b"||(coachTarget&&coachTarget.color===coachOrigin.color)){
+      statusElement.textContent="Mossa del coach non valida: turno annullato.";
+      renderChessBoard();
+      return;
+    }
     const played=chessGame.move({from:move.from,to:move.to,promotion:"q"});
     renderChessBoard();
     if(chessGame.in_checkmate()||chessGame.game_over()){finishChessGame();return;}
