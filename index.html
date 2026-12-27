@@ -46,12 +46,29 @@
     <section id="coaches" class="view">
       <div class="section-heading"><div><p class="eyebrow">SCEGLI CHI TI ALLENA</p><h2>I coach di Chess Academy</h2></div></div>
       <div class="coach-grid">
-        <article class="coach-card"><div class="coach-avatar magnus"><img src="assets/coaches/images%20(2).jpeg" alt="" onerror="this.remove()">♔</div><div><h3>Magnus Carlsen 👑</h3><p class="elo">2200 Elo · Coach strategico</p><p>Posizionale, preciso e paziente. Ti aiuta a capire i piani della posizione.</p></div></article>
-        <article class="coach-card"><div class="coach-avatar laser"><img src="assets/coaches/IMG_b4911f35-26f6-4231-9b6b-6e0118d8d97b.jpg" alt="" onerror="this.remove()">👁️</div><div><h3>Alex Laser Eyes</h3><p class="elo">1100 Elo · Coach tattico</p><p>Ti fa notare minacce, combinazioni e occasioni tattiche.</p></div></article>
-        <article class="coach-card"><div class="coach-avatar kit"><img src="assets/coaches/IMG_2c39ddca-5ab3-48a8-9b85-16f8653b0c8d.webp" alt="" onerror="this.remove()">🐱</div><div><h3>Kit</h3><p class="elo">900 Elo · Coach incoraggiante</p><p>Un coach felino per imparare con calma, una mossa alla volta.</p></div></article>
-        <article class="coach-card"><div class="coach-avatar marco"><img src="assets/coaches/images%20(1).jpeg" alt="" onerror="this.remove()">🎩</div><div><h3>Marco</h3><p class="elo">195 Elo · Coach principiante</p><p>Spiega le regole e le idee di base senza fretta.</p></div></article>
-        <article class="coach-card"><div class="coach-avatar unga"><img src="assets/coaches/images.jpeg" alt="" onerror="this.remove()">🦴</div><div><h3>Unga Bunga Tonga Bonga</h3><p class="elo">0,5 Elo · Coach preistorico</p><p>«Sono troppo forte che mi hanno dovuto mettere la virgola nel mio Elo!»</p></div></article>
+        <article class="coach-card"><div class="coach-avatar magnus"><img src="assets/coaches/images%20(2).jpeg" alt="" onerror="this.remove()">♔</div><div><h3>Magnus Carlsen 👑</h3><p class="elo">2200 Elo · Coach strategico</p><p>Posizionale, preciso e paziente. Ti aiuta a capire i piani della posizione.</p>
+          <button class="secondary challenge-coach" data-challenge-coach="magnus">Sfida Magnus Carlsen</button></div></article>
+        <article class="coach-card"><div class="coach-avatar laser"><img src="assets/coaches/IMG_b4911f35-26f6-4231-9b6b-6e0118d8d97b.jpg" alt="" onerror="this.remove()">👁️</div><div><h3>Alex Laser Eyes</h3><p class="elo">1100 Elo · Coach tattico</p><p>Ti fa notare minacce, combinazioni e occasioni tattiche.</p>
+          <button class="secondary challenge-coach" data-challenge-coach="alex">Sfida Alex Laser Eyes</button></div></article>
+        <article class="coach-card"><div class="coach-avatar kit"><img src="assets/coaches/IMG_2c39ddca-5ab3-48a8-9b85-16f8653b0c8d.webp" alt="" onerror="this.remove()">🐱</div><div><h3>Kit</h3><p class="elo">900 Elo · Coach incoraggiante</p><p>Un coach felino per imparare con calma, una mossa alla volta.</p>
+          <button class="secondary challenge-coach" data-challenge-coach="kit">Sfida Kit</button></div></article>
+        <article class="coach-card"><div class="coach-avatar marco"><img src="assets/coaches/images%20(1).jpeg" alt="" onerror="this.remove()">🎩</div><div><h3>Marco</h3><p class="elo">195 Elo · Coach principiante</p><p>Spiega le regole e le idee di base senza fretta.</p>
+          <button class="secondary challenge-coach" data-challenge-coach="marco">Sfida Marco</button></div></article>
+        <article class="coach-card"><div class="coach-avatar unga"><img src="assets/coaches/images.jpeg" alt="" onerror="this.remove()">🦴</div><div><h3>Unga Bunga Tonga Bonga</h3><p class="elo">0,5 Elo · Coach preistorico</p><p>«Sono troppo forte che mi hanno dovuto mettere la virgola nel mio Elo!»</p>
+          <button class="secondary challenge-coach" data-challenge-coach="unga">Sfida Unga Bunga Tonga Bonga</button></div></article>
       </div>
+
+      <section class="challenge-panel" id="coach-challenge" hidden aria-live="polite">
+        <div class="challenge-heading"><div><p class="eyebrow">PARTITA DI ALLENAMENTO</p><h3 id="challenge-title">Sfida un coach</h3></div><span class="pill green">Coach selezionato</span></div>
+        <p id="challenge-line" class="challenge-line">Scegli un coach per iniziare.</p>
+        <p class="muted small">In questa versione puoi provare i dialoghi con i pulsanti. Il collegamento automatico agli eventi della scacchiera arriverà con il motore delle partite.</p>
+        <div class="challenge-events">
+          <button class="secondary" data-coach-event="check">♟️ Scacco al re</button>
+          <button class="secondary" data-coach-event="win">🏆 Vittoria</button>
+          <button class="secondary" data-coach-event="loss">🫣 Sconfitta</button>
+          <button class="secondary" data-coach-event="queen-sacrifice" id="queen-sacrifice-event" hidden>👑 Sacrificio della regina</button>
+        </div>
+      </section>
       <p class="muted small">Gli Elo dei coach sono valori inventati per il gioco e non sono rating ufficiali.</p>
     </section>
 
