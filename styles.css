@@ -4,3 +4,14 @@
 
 /* Shared covered flag image for Russia and Belarus. */
 .nation-flag{width:29px;height:20px;object-fit:cover;border-radius:3px;flex:0 0 29px}
+
+/* Coach challenge dialogue panel */
+.challenge-coach{margin-top:8px;padding:8px 11px;font-size:12px}
+.challenge-panel{margin:22px 0;padding:20px;border:1px solid #45658c;border-radius:18px;background:linear-gradient(145deg,#172b47,#101a2b)}
+.challenge-panel[hidden]{display:none}
+.challenge-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.challenge-heading h3{margin:0;font-size:20px}
+.challenge-line{margin:16px 0;padding:18px;border:1px solid #395574;border-radius:13px;background:#0d192a;color:#f2f6ff;font-size:clamp(17px,3vw,22px);font-weight:800}
+.challenge-events{display:flex;gap:9px;flex-wrap:wrap}
+.challenge-events button{font-size:13px}
+@media(max-width:720px){.challenge-heading{align-items:flex-start;flex-direction:column}.challenge-events button{flex:1 1 45%}}
