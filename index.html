@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Chess Academy — impara, gioca e migliora a scacchi.">
+  <title>Chess Academy</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Chess Academy home"><span class="brand-mark">♞</span><span>Chess<span class="brand-accent"> Academy</span></span></a>
+    <div class="top-actions"><span class="online-dot"></span><span class="muted small">La tua accademia, senza limiti</span></div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ALLENA LA MENTE · MOSSA DOPO MOSSA</p>
+        <h1>Benvenuto in <span>Chess Academy</span></h1>
+        <p class="hero-copy">Impara, esercitati e gioca al tuo ritmo. Nessun limite giornaliero alle lezioni.</p>
+      </div>
+      <div class="hero-piece" aria-hidden="true">♟</div>
+    </section>
+
+    <nav class="tabs" aria-label="Sezioni">
+      <button class="tab active" data-view="academy">♟ Accademia</button>
+      <button class="tab" data-view="coaches">🧑‍🏫 Coach</button>
+      <button class="tab" data-view="badges">🏅 Badge</button>
+      <button class="tab" data-view="nations">🌍 Nazioni</button>
+      <button class="tab" data-view="copilot">🤖 Copilot</button>
+    </nav>
+
+    <section id="academy" class="view active">
+      <div class="section-heading"><div><p class="eyebrow">IL TUO PERCORSO</p><h2>Continua ad allenarti</h2></div><span class="pill green">Lezioni illimitate</span></div>
+      <div class="feature-grid">
+        <article class="feature-card lesson-card"><div class="feature-icon">📚</div><h3>Lezioni</h3><p>Impara aperture, tattica, finali e strategia con spiegazioni passo dopo passo.</p><button class="primary" data-message="Le lezioni interattive complete saranno aggiunte nel prossimo capitolo.">Apri le lezioni</button></article>
+        <article class="feature-card"><div class="feature-icon">🧩</div><h3>Puzzle</h3><p>Allena il calcolo e riconosci tattiche come forchette, inchiodature e doppi attacchi.</p><button class="secondary" data-message="La raccolta di puzzle è in preparazione.">Allenati</button></article>
+        <article class="feature-card"><div class="feature-icon">♜</div><h3>Partite</h3><p>Una sezione dedicata alle partite di allenamento e alla revisione delle tue mosse.</p><button class="secondary" data-message="La modalità partita sarà collegata alla scacchiera nel prossimo capitolo.">Vai alle partite</button></article>
+      </div>
+      <div class="notice"><strong>♾️ Nessuna energia e nessun cuoricino.</strong><span>Puoi ripetere una lezione tutte le volte che vuoi. Le eventuali funzioni AI esterne potranno avere limiti tecnici del servizio.</span></div>
+      <div class="profile-strip"><div class="avatar">♘</div><div class="profile-info"><strong id="profile-name-display">Giocatore</strong><span class="muted small">Badge selezionato: <b id="profile-badge-display">Matto da Regina</b></span></div><button class="secondary small-button" data-view-jump="badges">Gestisci profilo</button></div>
+    </section>
+
+    <section id="coaches" class="view">
+      <div class="section-heading"><div><p class="eyebrow">SCEGLI CHI TI ALLENA</p><h2>I coach di Chess Academy</h2></div></div>
+      <div class="coach-grid">
+        <article class="coach-card"><div class="coach-avatar magnus">♔</div><div><h3>Magnus Carlsen 👑</h3><p class="elo">2200 Elo · Coach strategico</p><p>Posizionale, preciso e paziente. Ti aiuta a capire i piani della posizione.</p></div></article>
+        <article class="coach-card"><div class="coach-avatar laser">👁️</div><div><h3>Alex Laser Eyes</h3><p class="elo">1100 Elo · Coach tattico</p><p>Ti fa notare minacce, combinazioni e occasioni tattiche.</p></div></article>
+        <article class="coach-card"><div class="coach-avatar kit">🐱</div><div><h3>Kit</h3><p class="elo">900 Elo · Coach incoraggiante</p><p>Un coach felino per imparare con calma, una mossa alla volta.</p></div></article>
+        <article class="coach-card"><div class="coach-avatar marco">🎩</div><div><h3>Marco</h3><p class="elo">195 Elo · Coach principiante</p><p>Spiega le regole e le idee di base senza fretta.</p></div></article>
+        <article class="coach-card"><div class="coach-avatar unga">🦴</div><div><h3>Unga Bunga Tonga Bonga</h3><p class="elo">0,5 Elo · Coach preistorico</p><p>«Sono troppo forte che mi hanno dovuto mettere la virgola nel mio Elo!»</p></div></article>
+      </div>
+      <p class="muted small">Gli Elo dei coach sono valori inventati per il gioco e non sono rating ufficiali.</p>
+    </section>
+
+    <section id="badges" class="view">
+      <div class="section-heading"><div><p class="eyebrow">LA TUA COLLEZIONE</p><h2>Badge del profilo</h2></div><span class="pill">Uno selezionato alla volta</span></div>
+      <label class="field-label" for="player-name">Nome del profilo</label><input id="player-name" class="text-input" maxlength="24" placeholder="Il tuo nome">
+      <div class="badge-grid" id="badge-grid">
+        <button class="badge-card selected" data-badge="Matto da Regina"><span>👑</span><strong>Matto da Regina</strong><small>Badge selezionato</small></button>
+        <button class="badge-card" data-badge="Prima mossa"><span>♟️</span><strong>Prima mossa</strong><small>Completa la prima lezione</small></button>
+        <button class="badge-card" data-badge="Mente tattica"><span>🧠</span><strong>Mente tattica</strong><small>Risolvi 10 puzzle</small></button>
+        <button class="badge-card" data-badge="Scacco matto!"><span>🏁</span><strong>Scacco matto!</strong><small>Vinci una partita di allenamento</small></button>
+        <button class="badge-card" data-badge="Sfida qualcuno da NAZIONE"><span>🌍</span><strong>Sfida qualcuno da NAZIONE</strong><small>Gioca contro un avversario di un'altra nazione</small></button>
+      </div>
+      <p class="muted small">Anteprima: in questa prima versione puoi cambiare il badge visualizzato. Lo sblocco automatico verrà collegato al sistema di partite e progressi.</p>
+    </section>
+
+    <section id="nations" class="view">
+      <div class="section-heading"><div><p class="eyebrow">PROFILO INTERNAZIONALE</p><h2>Seleziona la tua nazione</h2></div><span class="pill">195 + 4 voci speciali</span></div>
+      <input id="nation-search" class="text-input search-input" placeholder="Cerca una nazione..." aria-label="Cerca una nazione">
+      <div class="nation-list" id="nation-list">
+        <button class="nation" data-nation="Italia">🇮🇹 <span>Italia</span></button>
+        <button class="nation" data-nation="Stati Uniti">🇺🇸 <span>Stati Uniti</span></button>
+        <button class="nation" data-nation="Regno Unito">🇬🇧 <span>Regno Unito</span></button>
+        <button class="nation" data-nation="Città del Vaticano">🇻🇦 <span>Città del Vaticano</span></button>
+        <button class="nation" data-nation="Chinese Taipei">🇹🇼 <span>Chinese Taipei</span></button>
+        <button class="nation covered" data-nation="Russia" data-info="true"><span class="blue-cover">INFO</span><span>Russia</span></button>
+        <button class="nation covered" data-nation="Bielorussia" data-info="true"><span class="blue-cover">INFO</span><span>Bielorussia</span></button>
+        <button class="nation" data-nation="Internazionale">🌐 <span>Internazionale</span></button>
+        <button class="nation" data-nation="Olimpiadi">🏅 <span>Olimpiadi</span></button>
+        <button class="nation" data-nation="Non classificata" data-no-badge="true">❔ <span>Non classificata</span><small>Nessun badge</small></button>
+        <button class="nation" data-nation="Unione Europea" data-no-badge="true">🇪🇺 <span>Unione Europea</span><small>Nessun badge</small></button>
+      </div>
+      <p class="muted small" id="nation-selected">Nessuna nazione selezionata.</p>
+      <p class="notice compact">Nota: questa è la prima interfaccia della selezione. Il catalogo completo delle 195 voci nazionali e la sua verifica saranno completati nel capitolo dedicato. Le voci speciali sono aggiuntive; «Non classificata» e «Unione Europea» non assegnano il badge nazionale.</p>
+    </section>
+
+    <section id="copilot" class="view">
+      <div class="section-heading"><div><p class="eyebrow">ASSISTENTE DI ALLENAMENTO</p><h2>Academy Copilot</h2></div><span class="pill green">Consenso richiesto</span></div>
+      <p class="lead">Condividi volontariamente una finestra o una scheda del browser per ricevere aiuto durante lo studio.</p>
+      <div class="copilot-grid">
+        <article class="feature-card"><div class="feature-icon">♟️</div><h3>Chess.com</h3><p>Rivedi partite terminate, posizioni di allenamento e spiegazioni delle mosse. Niente suggerimenti in tempo reale durante partite classificate.</p></article>
+        <article class="feature-card"><div class="feature-icon">🦉</div><h3>Duolingo</h3><p>Chiedi spiegazioni su grammatica, vocaboli ed errori per imparare a risolvere gli esercizi.</p></article>
+      </div>
+      <div class="permission-card">
+        <div class="permission-icon">🖥️</div><div class="permission-copy"><h3>Permesso di condivisione schermo</h3><p>Quando premi il pulsante, il browser mostrerà la propria finestra di autorizzazione. Scegli tu cosa condividere e puoi interrompere in qualsiasi momento.</p></div>
+        <button id="share-screen" class="primary">Attiva assistente</button>
+        <button id="stop-screen" class="secondary" disabled>Interrompi condivisione</button>
+      </div>
+      <video id="screen-preview" class="screen-preview" autoplay muted playsinline hidden></video>
+      <p id="screen-status" class="muted small" role="status">Schermo non condiviso.</p>
+      <div class="notice compact"><strong>Privacy e limiti tecnici:</strong> la condivisione parte solo dopo il tuo clic e il consenso del browser. Questa versione mostra un'anteprima locale: non invia lo schermo a un servizio AI. L'analisi AI, il backend sicuro e il supporto alla condivisione di altre app su Android richiedono un'integrazione successiva. Le API di condivisione schermo non sono disponibili in tutti i browser o dispositivi.</div>
+    </section>
+  </main>
+  <footer><span>♞ Chess Academy</span><span class="muted small">Prototipo iniziale · costruito mossa dopo mossa</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
