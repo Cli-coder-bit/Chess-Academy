@@ -38,3 +38,15 @@ Il Copilot è pensato per spiegare e analizzare partite terminate o posizioni di
 ## Dati e privacy
 
 Il profilo di questa demo è salvato nel localStorage del browser. Non esiste ancora un account online o una sincronizzazione tra dispositivi. Nessun dato dello schermo viene caricato o trasmesso in questa versione.
+
+## Immagini personalizzate dei coach
+
+Puoi aggiungere i ritratti quando vuoi, caricandoli in `assets/coaches/` con questi nomi:
+
+- `magnus-carlsen.png`
+- `alex-laser-eyes.png`
+- `kit.png`
+- `marco.png`
+- `unga-bunga-tonga-bonga.png`
+
+Se un file non è ancora presente, resta visibile l'emoji segnaposto. I percorsi si possono cambiare in `index.html`.
