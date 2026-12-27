@@ -23,6 +23,7 @@ function renderProfile(){
 $$(".nation").forEach(card=>card.addEventListener("click",()=>{
   if(card.dataset.info==="true"){window.open("https://www.chess.com/article/view/on-the-invasion-of-ukraine","_blank","noopener,noreferrer");return;}
   profile.nation=card.dataset.nation;saveProfile();renderProfile();
+renderAchievements();
   toast("Nazione aggiornata!");
 }));
 $("#nation-search").addEventListener("input",e=>{
@@ -237,25 +238,67 @@ function finishChessGame(){
   renderChessBoard();
   awardMatchAchievements(playerWon ? "win" : coachWon ? "loss" : "draw");
 }
+const achievementCatalog = [
+  {id:"Prima Partita",icon:"🏅",title:"Prima Partita",description:"Completa la tua prima partita."},
+  {id:"Prima Vittoria",icon:"🏆",title:"Prima Vittoria",description:"Vinci la tua prima partita."},
+  {id:"Prima Sconfitta",icon:"🎖️",title:"Prima Sconfitta",description:"Completa la tua prima sconfitta."},
+  {id:"5 Vittorie",icon:"🔥",title:"5 Vittorie",description:"Raggiungi cinque vittorie."},
+  {id:"Matto con la Donna",icon:"👑",title:"Matto con la Donna",description:"Dai scacco matto con la regina."},
+  {id:"Vinci contro magnus",icon:"👑",title:"Vinci contro Magnus",description:"Sconfiggi Magnus Carlsen."},
+  {id:"Vinci contro alex",icon:"👁️",title:"Vinci contro Alex",description:"Sconfiggi Alex Laser Eyes."},
+  {id:"Vinci contro kit",icon:"🐱",title:"Vinci contro Kit",description:"Sconfiggi Kit."},
+  {id:"Vinci contro marco",icon:"🎩",title:"Vinci contro Marco",description:"Sconfiggi Marco."},
+  {id:"Vinci contro unga",icon:"🦴",title:"Vinci contro Unga Bunga",description:"Sconfiggi Unga Bunga Tonga Bonga."}
+];
+function renderAchievements(){
+  const container=$("#achievement-list");
+  if(!container)return;
+  const earned=Array.isArray(profile.achievements)?profile.achievements:[];
+  container.innerHTML="";
+  achievementCatalog.forEach(item=>{
+    const unlocked=earned.includes(item.id);
+    const card=document.createElement("article");
+    card.className="achievement-card"+(unlocked?" unlocked":" locked");
+    const icon=document.createElement("span");
+    icon.className="achievement-icon";
+    icon.textContent=unlocked?item.icon:"🔒";
+    const title=document.createElement("strong");
+    title.textContent=item.title;
+    const description=document.createElement("span");
+    description.textContent=unlocked?item.description:"Non ancora sbloccato";
+    card.append(icon,title,description);
+    container.appendChild(card);
+  });
+  const count=$("#achievement-count");
+  if(count)count.textContent=earned.length+" / "+achievementCatalog.length+" sbloccati";
+}
 function awardMatchAchievements(outcome){
-  const earned = Array.isArray(profile.achievements) ? profile.achievements : [];
-  const newlyEarned = [];
-  if(!earned.includes("Prima Partita")){
-    earned.push("Prima Partita");
-    newlyEarned.push("🏅 Prima Partita");
+  const earned=Array.isArray(profile.achievements)?profile.achievements:[];
+  const newlyEarned=[];
+  const unlock=(id,label)=>{
+    if(!earned.includes(id)){earned.push(id);newlyEarned.push(label);}
+  };
+  profile.stats=profile.stats||{games:0,wins:0,losses:0,draws:0};
+  profile.stats.games=(profile.stats.games||0)+1;
+  unlock("Prima Partita","🏅 Prima Partita");
+  if(outcome==="win"){
+    profile.stats.wins=(profile.stats.wins||0)+1;
+    unlock("Prima Vittoria","🏆 Prima Vittoria");
+    unlock("Vinci contro "+activeCoach,"🏅 Vinci contro "+coachDialogues[activeCoach].name);
+    if(profile.stats.wins>=5)unlock("5 Vittorie","🔥 5 Vittorie");
+    const finalMove=chessGame.history({verbose:true}).slice(-1)[0];
+    if(finalMove&&finalMove.piece==="q")unlock("Matto con la Donna","👑 Matto con la Donna");
+  }else if(outcome==="loss"){
+    profile.stats.losses=(profile.stats.losses||0)+1;
+    unlock("Prima Sconfitta","🎖️ Prima Sconfitta");
+  }else{
+    profile.stats.draws=(profile.stats.draws||0)+1;
   }
-  if(outcome==="win" && !earned.includes("Prima Vittoria")){
-    earned.push("Prima Vittoria");
-    newlyEarned.push("🏆 Prima Vittoria");
-  }
-  if(outcome==="loss" && !earned.includes("Prima Sconfitta")){
-    earned.push("Prima Sconfitta");
-    newlyEarned.push("🎖️ Prima Sconfitta");
-  }
-  profile.achievements = earned;
+  profile.achievements=earned;
   saveProfile();
+  renderAchievements();
   newlyEarned.forEach((name,index)=>{
-    window.setTimeout(()=>toast("Nuovo badge sbloccato: "+name+"!"),index*3000);
+    window.setTimeout(()=>toast("Nuovo badge sbloccato: "+name+"!"),index*2600);
   });
 }
 function handleBoardSquare(square){
