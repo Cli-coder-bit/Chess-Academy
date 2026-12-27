@@ -124,18 +124,62 @@ const newGameButton = $("#new-coach-game");
 const undoButton = $("#undo-coach-move");
 const flipButton = $("#flip-coach-board");
 const boardThemeSelect = $("#board-theme");
-const allowedBoardThemes = ["classic","green","blue","wood","purple","pink"];
+const boardPhotoInput = $("#board-photo-upload");
+const removeBoardPhotoButton = $("#remove-board-photo");
+const allowedBoardThemes = ["classic","green","blue","wood","purple","pink","custom"];
 function applyBoardTheme(theme){
   const safeTheme=allowedBoardThemes.includes(theme)?theme:"classic";
-  if(boardElement)boardElement.dataset.theme=safeTheme;
+  if(safeTheme==="custom"&&!profile.boardImage){toast("Prima scegli una foto!");return;}
+  if(boardElement){
+    boardElement.dataset.theme=safeTheme;
+    boardElement.style.backgroundImage=safeTheme==="custom"?'url("'+profile.boardImage+'")':"";
+    boardElement.style.backgroundSize="cover";
+    boardElement.style.backgroundPosition="center";
+  }
   if(boardThemeSelect)boardThemeSelect.value=safeTheme;
   profile.boardTheme=safeTheme;
   saveProfile();
 }
+function loadBoardPhoto(){
+  if(!boardPhotoInput)return;
+  boardPhotoInput.addEventListener("change",()=>{
+    const file=boardPhotoInput.files&&boardPhotoInput.files[0];
+    if(!file)return;
+    if(!file.type.startsWith("image/")){toast("Seleziona un file immagine.");return;}
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const canvas=document.createElement("canvas");
+        const scale=Math.min(1,1200/Math.max(img.width,img.height));
+        canvas.width=Math.max(1,Math.round(img.width*scale));
+        canvas.height=Math.max(1,Math.round(img.height*scale));
+        const ctx=canvas.getContext("2d");
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        profile.boardImage=canvas.toDataURL("image/jpeg",0.78);
+        applyBoardTheme("custom");
+        renderChessBoard();
+        toast("Foto applicata alla scacchiera!");
+      };
+      img.onerror=()=>toast("Impossibile leggere questa immagine.");
+      img.src=reader.result;
+    };
+    reader.onerror=()=>toast("Impossibile caricare la foto.");
+    reader.readAsDataURL(file);
+  });
+}
 if(boardThemeSelect){
   boardThemeSelect.value=allowedBoardThemes.includes(profile.boardTheme)?profile.boardTheme:"classic";
-  boardThemeSelect.addEventListener("change",()=>{applyBoardTheme(boardThemeSelect.value);toast("Sfondo della scacchiera aggiornato!");});
+  boardThemeSelect.addEventListener("change",()=>{applyBoardTheme(boardThemeSelect.value);renderChessBoard();toast("Sfondo della scacchiera aggiornato!");});
 }
+loadBoardPhoto();
+if(removeBoardPhotoButton)removeBoardPhotoButton.addEventListener("click",()=>{
+  delete profile.boardImage;
+  if(boardPhotoInput)boardPhotoInput.value="";
+  applyBoardTheme("classic");
+  renderChessBoard();
+  toast("Foto rimossa. Tema classico ripristinato.");
+});
 const pieceGlyphs = {
   w: {k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},
   b: {k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}
@@ -208,6 +252,9 @@ function updateMoveList(){
 function renderChessBoard(){
   if(!boardElement||!chessGame)return;
   boardElement.dataset.theme=allowedBoardThemes.includes(profile.boardTheme)?profile.boardTheme:"classic";
+  boardElement.style.backgroundImage=profile.boardTheme==="custom"&&profile.boardImage?'url("'+profile.boardImage+'")':"";
+  boardElement.style.backgroundSize="cover";
+  boardElement.style.backgroundPosition="center";
   boardElement.innerHTML="";
   const position=chessGame.board();
   const rows=boardFlipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7];
