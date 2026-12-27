@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111827">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Chess Academy">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/chess-academy-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/chess-academy-icon.svg">
   <meta name="description" content="Chess Academy — impara, gioca e migliora a scacchi.">
   <title>Chess Academy</title>
   <link rel="stylesheet" href="styles.css">
@@ -13,7 +20,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="Chess Academy home"><span class="brand-mark">♞</span><span>Chess<span class="brand-accent"> Academy</span></span></a>
-    <div class="top-actions"><span class="online-dot"></span><span class="muted small">La tua accademia, senza limiti</span></div>
+    <div class="top-actions"><span class="online-dot"></span><span class="muted small">La tua accademia, senza limiti</span><button id="install-app" class="install-app-button" type="button" hidden>＋ Installa app</button></div>
   </header>
   <main class="shell">
     <section class="hero">
