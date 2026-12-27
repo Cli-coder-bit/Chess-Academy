@@ -31,7 +31,6 @@ $("#nation-search").addEventListener("input",e=>{
   $$(".nation").forEach(n=>n.hidden=!n.dataset.nation.toLocaleLowerCase("it").includes(q));
 });
 renderProfile();
-renderAchievements();
 
 // Screen sharing is deliberately opt-in and local-only in this prototype.
 let activeStream=null;
@@ -251,6 +250,7 @@ const achievementCatalog = [
   {id:"Vinci contro marco",icon:"🎩",title:"Vinci contro Marco",description:"Sconfiggi Marco."},
   {id:"Vinci contro unga",icon:"🦴",title:"Vinci contro Unga Bunga",description:"Sconfiggi Unga Bunga Tonga Bonga."}
 ];
+renderAchievements();
 function renderAchievements(){
   const container=$("#achievement-list");
   if(!container)return;
