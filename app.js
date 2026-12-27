@@ -12,24 +12,18 @@ $$("[data-view-jump]").forEach(btn=>btn.addEventListener("click",()=>showView(bt
 $$("[data-message]").forEach(btn=>btn.addEventListener("click",()=>toast(btn.dataset.message)));
 
 const STORAGE_KEY="chess_academy_profile_v1";
-let profile={name:"Giocatore",badge:"Matto da Regina",nation:""};
+let profile={name:"Giocatore",nation:""};
 try{profile={...profile,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")};}catch{}
 function saveProfile(){localStorage.setItem(STORAGE_KEY,JSON.stringify(profile));}
 function renderProfile(){
   $("#profile-name-display").textContent=profile.name||"Giocatore";
-  $("#profile-badge-display").textContent=profile.badge||"Nessuno";
-  $("#player-name").value=profile.name==="Giocatore"?"":profile.name;
-  $$(".badge-card").forEach(card=>card.classList.toggle("selected",card.dataset.badge===profile.badge));
   $$(".nation").forEach(card=>card.classList.toggle("selected",card.dataset.nation===profile.nation));
   $("#nation-selected").textContent=profile.nation?"Nazione selezionata: "+profile.nation:"Nessuna nazione selezionata.";
 }
-$("#player-name").addEventListener("input",e=>{profile.name=e.target.value.trim()||"Giocatore";saveProfile();$("#profile-name-display").textContent=profile.name;});
-$$(".badge-card").forEach(card=>card.addEventListener("click",()=>{profile.badge=card.dataset.badge;saveProfile();renderProfile();toast("Badge del profilo aggiornato!");}));
 $$(".nation").forEach(card=>card.addEventListener("click",()=>{
   if(card.dataset.info==="true"){window.open("https://www.chess.com/article/view/on-the-invasion-of-ukraine","_blank","noopener,noreferrer");return;}
   profile.nation=card.dataset.nation;saveProfile();renderProfile();
-  if(card.dataset.noBadge==="true")toast("Voce selezionata: non assegna il badge nazionale.");
-  else toast("Nazione aggiornata!");
+  toast("Nazione aggiornata!");
 }));
 $("#nation-search").addEventListener("input",e=>{
   const q=e.target.value.toLocaleLowerCase("it");
