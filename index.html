@@ -68,7 +68,8 @@
         <p class="muted small">Tu giochi con i BIANCHI. Il coach risponde con i NERI: mosse legali, scacchi e scacchi matti sono gestiti dal motore.</p>
         <div class="chess-game">
           <div class="chess-game-top"><strong id="game-turn">Tocca a te — Bianchi</strong><span id="game-result" class="muted small">Partita nuova</span></div>
-          <div id="chess-board" class="chess-board" role="group" aria-label="Scacchiera degli scacchi"></div>
+          <div class="board-theme-control"><label for="board-theme">🎨 Sfondo della scacchiera</label><select id="board-theme" class="text-input"><option value="classic">Classico</option><option value="green">Verde</option><option value="blue">Blu</option><option value="wood">Legno</option><option value="purple">Viola</option><option value="pink">Rosa</option></select></div>
+          <div id="chess-board" class="chess-board" data-theme="classic" role="group" aria-label="Scacchiera degli scacchi"></div>
           <p id="chess-status" class="chess-status" aria-live="polite">Seleziona un pezzo bianco per iniziare.</p>
           <div class="chess-controls">
             <button class="primary" id="new-coach-game">↻ Nuova partita</button>
