@@ -123,6 +123,19 @@ const movesElement = $("#move-list");
 const newGameButton = $("#new-coach-game");
 const undoButton = $("#undo-coach-move");
 const flipButton = $("#flip-coach-board");
+const boardThemeSelect = $("#board-theme");
+const allowedBoardThemes = ["classic","green","blue","wood","purple","pink"];
+function applyBoardTheme(theme){
+  const safeTheme=allowedBoardThemes.includes(theme)?theme:"classic";
+  if(boardElement)boardElement.dataset.theme=safeTheme;
+  if(boardThemeSelect)boardThemeSelect.value=safeTheme;
+  profile.boardTheme=safeTheme;
+  saveProfile();
+}
+if(boardThemeSelect){
+  boardThemeSelect.value=allowedBoardThemes.includes(profile.boardTheme)?profile.boardTheme:"classic";
+  boardThemeSelect.addEventListener("change",()=>{applyBoardTheme(boardThemeSelect.value);toast("Sfondo della scacchiera aggiornato!");});
+}
 const pieceGlyphs = {
   w: {k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},
   b: {k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}
@@ -194,6 +207,7 @@ function updateMoveList(){
 }
 function renderChessBoard(){
   if(!boardElement||!chessGame)return;
+  boardElement.dataset.theme=allowedBoardThemes.includes(profile.boardTheme)?profile.boardTheme:"classic";
   boardElement.innerHTML="";
   const position=chessGame.board();
   const rows=boardFlipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7];
