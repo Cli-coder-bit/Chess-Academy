@@ -28,7 +28,6 @@
     <nav class="tabs" aria-label="Sezioni">
       <button class="tab active" data-view="academy">♟ Accademia</button>
       <button class="tab" data-view="coaches">🧑‍🏫 Coach</button>
-      <button class="tab" data-view="badges">🏅 Badge</button>
       <button class="tab" data-view="nations">🌍 Nazioni</button>
       <button class="tab" data-view="copilot">🤖 Copilot</button>
     </nav>
@@ -41,7 +40,7 @@
         <article class="feature-card"><div class="feature-icon">♜</div><h3>Partite</h3><p>Una sezione dedicata alle partite di allenamento e alla revisione delle tue mosse.</p><button class="secondary" data-message="La modalità partita sarà collegata alla scacchiera nel prossimo capitolo.">Vai alle partite</button></article>
       </div>
       <div class="notice"><strong>♾️ Nessuna energia e nessun cuoricino.</strong><span>Puoi ripetere una lezione tutte le volte che vuoi. Le eventuali funzioni AI esterne potranno avere limiti tecnici del servizio.</span></div>
-      <div class="profile-strip"><div class="avatar">♘</div><div class="profile-info"><strong id="profile-name-display">Giocatore</strong><span class="muted small">Badge selezionato: <b id="profile-badge-display">Matto da Regina</b></span></div><button class="secondary small-button" data-view-jump="badges">Gestisci profilo</button></div>
+      <div class="profile-strip"><div class="avatar">♘</div><div class="profile-info"><strong id="profile-name-display">Giocatore</strong><span class="muted small">Profilo giocatore</span></div></div>
     </section>
 
     <section id="coaches" class="view">
@@ -76,19 +75,6 @@
         </div>
       </section>
       <p class="muted small">Gli Elo dei coach sono valori inventati per il gioco e non sono rating ufficiali.</p>
-    </section>
-
-    <section id="badges" class="view">
-      <div class="section-heading"><div><p class="eyebrow">LA TUA COLLEZIONE</p><h2>Badge del profilo</h2></div><span class="pill">Uno selezionato alla volta</span></div>
-      <label class="field-label" for="player-name">Nome del profilo</label><input id="player-name" class="text-input" maxlength="24" placeholder="Il tuo nome">
-      <div class="badge-grid" id="badge-grid">
-        <button class="badge-card selected" data-badge="Matto da Regina"><span>👑</span><strong>Matto da Regina</strong><small>Badge selezionato</small></button>
-        <button class="badge-card" data-badge="Prima mossa"><span>♟️</span><strong>Prima mossa</strong><small>Completa la prima lezione</small></button>
-        <button class="badge-card" data-badge="Mente tattica"><span>🧠</span><strong>Mente tattica</strong><small>Risolvi 10 puzzle</small></button>
-        <button class="badge-card" data-badge="Scacco matto!"><span>🏁</span><strong>Scacco matto!</strong><small>Vinci una partita di allenamento</small></button>
-        <button class="badge-card" data-badge="Sfida qualcuno da NAZIONE"><span>🌍</span><strong>Sfida qualcuno da NAZIONE</strong><small>Gioca contro un avversario di un'altra nazione</small></button>
-      </div>
-      <p class="muted small">Anteprima: in questa prima versione puoi cambiare il badge visualizzato. Lo sblocco automatico verrà collegato al sistema di partite e progressi.</p>
     </section>
 
     <section id="nations" class="view">
