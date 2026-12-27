@@ -31,6 +31,7 @@ $("#nation-search").addEventListener("input",e=>{
   $$(".nation").forEach(n=>n.hidden=!n.dataset.nation.toLocaleLowerCase("it").includes(q));
 });
 renderProfile();
+renderAchievements();
 
 // Screen sharing is deliberately opt-in and local-only in this prototype.
 let activeStream=null;
