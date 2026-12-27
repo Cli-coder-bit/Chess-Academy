@@ -225,6 +225,7 @@ function renderChessBoard(){
     button.dataset.square=square;
     if(selectedSquare===square)button.classList.add("selected");
     if(legalTargets.includes(square))button.classList.add("legal-target");
+    if(legalTargets.includes(square)&&piece)button.classList.add("capture-target");
     if(piece)button.textContent=pieceGlyphs[piece.color][piece.type];
     button.disabled=coachThinking||gameFinished||chessGame.turn()!=="w";
     button.addEventListener("click",()=>handleBoardSquare(square));
