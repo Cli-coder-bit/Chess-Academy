@@ -101,14 +101,7 @@ const coachDialogues = {
 const challengePanel = $("#coach-challenge");
 const challengeTitle = $("#challenge-title");
 const challengeLine = $("#challenge-line");
-const queenSacrificeButton = $("#queen-sacrifice-event");
 let activeCoach = null;
-const eventLabels = {
-  check: "Scacco al re",
-  win: "Vittoria del coach",
-  loss: "Sconfitta del coach",
-  "queen-sacrifice": "Sacrificio della regina"
-};
 function showCoachLine(event) {
   if (!activeCoach || !challengePanel) return;
   const coach = coachDialogues[activeCoach];
@@ -122,14 +115,9 @@ $$("[data-challenge-coach]").forEach(button => button.addEventListener("click", 
   const coach = coachDialogues[activeCoach];
   challengePanel.hidden = false;
   challengeTitle.textContent = "Sfida " + coach.name;
-  queenSacrificeButton.hidden = activeCoach !== "alex";
   showCoachLine("opening");
   challengePanel.scrollIntoView({behavior:"smooth",block:"nearest"});
 }));
-$$("[data-coach-event]").forEach(button => button.addEventListener("click", () => {
-  showCoachLine(button.dataset.coachEvent);
-}));
-
 
 // Playable chessboard: the player is White and the selected coach is Black.
 const boardElement = $("#chess-board");
