@@ -217,6 +217,7 @@ function renderChessBoard(){
   updateMoveList();
 }
 function finishChessGame(){
+  if(gameFinished)return;
   gameFinished=true;
   coachThinking=false;
   const coachWon=chessGame.turn()==="w"&&chessGame.in_checkmate();
@@ -234,6 +235,28 @@ function finishChessGame(){
     resultElement.textContent="Patta";
   }
   renderChessBoard();
+  awardMatchAchievements(playerWon ? "win" : coachWon ? "loss" : "draw");
+}
+function awardMatchAchievements(outcome){
+  const earned = Array.isArray(profile.achievements) ? profile.achievements : [];
+  const newlyEarned = [];
+  if(!earned.includes("Prima Partita")){
+    earned.push("Prima Partita");
+    newlyEarned.push("🏅 Prima Partita");
+  }
+  if(outcome==="win" && !earned.includes("Prima Vittoria")){
+    earned.push("Prima Vittoria");
+    newlyEarned.push("🏆 Prima Vittoria");
+  }
+  if(outcome==="loss" && !earned.includes("Prima Sconfitta")){
+    earned.push("Prima Sconfitta");
+    newlyEarned.push("🎖️ Prima Sconfitta");
+  }
+  profile.achievements = earned;
+  saveProfile();
+  newlyEarned.forEach((name,index)=>{
+    window.setTimeout(()=>toast("Nuovo badge sbloccato: "+name+"!"),index*3000);
+  });
 }
 function handleBoardSquare(square){
   if(!chessGame||gameFinished||coachThinking||chessGame.turn()!=="w")return;
