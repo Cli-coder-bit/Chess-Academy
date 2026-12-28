@@ -1,0 +1,1 @@
+# Reports\n\nCartella destinata ai rapporti generati dai controlli. I rapporti non vengono creati automaticamente nel repository: il diagnostico mostra i risultati nel terminale.\n
