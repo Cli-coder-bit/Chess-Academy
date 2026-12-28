@@ -4,7 +4,8 @@ const toast = (message) => { const el=$("#toast"); el.textContent=message; el.cl
 
 function showView(name){
   $$(".view").forEach(v=>v.classList.toggle("active",v.id===name));
-  $$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.view===name));
+  $(".tab").forEach(t=>t.classList.toggle("active",t.dataset.view===name));
+  $(".bottom-nav-item").forEach(t=>t.classList.toggle("active",t.dataset.viewJump===name));
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $$(".tab").forEach(btn=>btn.addEventListener("click",()=>showView(btn.dataset.view)));
@@ -17,6 +18,8 @@ try{profile={...profile,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")};
 function saveProfile(){localStorage.setItem(STORAGE_KEY,JSON.stringify(profile));}
 function renderProfile(){
   $("#profile-name-display").textContent=profile.name||"Giocatore";
+  const homeName=$("#home-player-name");
+  if(homeName)homeName.textContent=profile.name||"Giocatore";
   $$(".nation").forEach(card=>card.classList.toggle("selected",card.dataset.nation===profile.nation));
   $("#nation-selected").textContent=profile.nation?"Nazione selezionata: "+profile.nation:"Nessuna nazione selezionata.";
 }
