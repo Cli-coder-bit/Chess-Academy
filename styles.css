@@ -127,3 +127,6 @@ footer.bottom-nav .bottom-nav-item{height:36px!important;min-height:36px!importa
 footer.bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;padding:0 6px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:space-around!important;gap:2px!important;overflow:hidden!important;box-sizing:border-box!important;border-radius:0!important;}
 footer.bottom-nav .bottom-nav-item{height:30px!important;min-height:30px!important;max-height:30px!important;padding:0 5px!important;margin:0!important;line-height:1!important;font-size:20px!important;}
 footer.bottom-nav .bottom-nav-item.coach-nav{font-size:10px!important;line-height:1!important;}
+
+/* Fix: the global mobile footer rule was forcing every footer into a column. */
+@media(max-width:720px){footer.bottom-nav{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-around!important;}}
