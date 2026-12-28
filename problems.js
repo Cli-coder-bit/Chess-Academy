@@ -7,7 +7,24 @@ const puzzles=[
  {source:"CHESS.COM · SCACCO MATTO",title:"Matto in una mossa",instruction:"Il Bianco muove e dà scacco matto in una sola mossa.",fen:"7k/8/5KQ1/8/8/8/8/8 w - - 0 1",solution:"g6g7",explanation:"Scacco matto! La regina dà scacco al re nero e il re bianco protegge la regina su g7."},
  {source:"CHESS.COM · FORCHETTA",title:"Forchetta di cavallo",instruction:"Sposta il cavallo in modo da attaccare contemporaneamente il re e la donna nera.",fen:"3q3k/8/8/4N3/8/8/8/K7 w - - 0 1",solution:"e5f7",explanation:"Perfetto! Da f7 il cavallo dà scacco al re in h8 e attacca anche la donna in d8: è una forchetta."}
 ];
-const glyph={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟︎"};
+const svgNS="http://www.w3.org/2000/svg";
+function pieceSvg(piece){
+ const white=piece.color==="w",fill=white?"#fffaf0":"#20242c",stroke=white?"#343434":"#f2eee5";
+ const tops={
+  k:'<path d="M50 7V25 M39 16H61" stroke="CURRENT" stroke-width="6" stroke-linecap="round"/><path d="M36 31Q50 22 64 31L68 45H32Z"/>',
+  q:'<path d="M31 38L25 17L39 29L50 10L61 29L75 17L69 38Z"/><circle cx="25" cy="14" r="5"/><circle cx="50" cy="7" r="5"/><circle cx="75" cy="14" r="5"/>',
+  r:'<path d="M29 36V17H39V25H46V17H54V25H61V17H71V36Z"/>',
+  b:'<path d="M50 9Q77 29 50 43Q23 29 50 9Z"/><path d="M42 20L58 34" stroke="CURRENT" stroke-width="4"/>',
+  n:'<path d="M30 43L34 29L29 20L42 24L48 13L69 18L76 35L65 43Z"/><circle cx="61" cy="25" r="3" fill="CURRENT"/>',
+  p:'<circle cx="50" cy="20" r="12"/><path d="M42 34Q50 29 58 34L64 54H36Z"/>'
+ };
+ const svg=document.createElementNS(svgNS,"svg");
+ svg.setAttribute("viewBox","0 0 100 100");svg.setAttribute("class","puzzle-piece-svg");svg.setAttribute("aria-hidden","true");
+ const top=tops[piece.type].replaceAll("CURRENT",stroke);
+ svg.innerHTML=top+'<path d="M36 48Q50 54 64 48L70 72H30Z M24 76H76L82 87H18Z" /> <path d="M34 91H66" stroke="CURRENT" stroke-width="4" stroke-linecap="round"/>'.replaceAll("CURRENT",stroke);
+ svg.querySelectorAll("path,circle").forEach(el=>{if(!el.getAttribute("fill"))el.setAttribute("fill",fill);el.setAttribute("stroke",stroke);el.setAttribute("stroke-width","3");el.setAttribute("stroke-linejoin","round");});
+ return svg;
+}
 let index=0,xp=0,game=null,selected=null,solved=false,session=false;
 const squareName=(r,c)=>"abcdefgh"[c]+(8-r);
 function renderBoard(){
@@ -20,7 +37,7 @@ function renderBoard(){
   const legal=selected?game.moves({square:selected,verbose:true}).some(m=>m.to===name):false;
   if(legal)btn.classList.add(piece?"capture-target":"legal-target");
   btn.setAttribute("aria-label",name+(piece?" "+piece.color+" "+piece.type:" vuota"));
-  if(piece)btn.textContent=glyph[piece.color+piece.type];
+  if(piece)btn.append(pieceSvg(piece));
   if(c===0){const rank=document.createElement("span");rank.className="puzzle-rank";rank.textContent=8-r;btn.append(rank);}
   if(r===7){const file=document.createElement("span");file.className="puzzle-file";file.textContent="abcdefgh"[c];btn.append(file);}
   btn.addEventListener("click",()=>squareClick(name));host.append(btn);
