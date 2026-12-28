@@ -28,7 +28,7 @@ window.addEventListener("DOMContentLoaded",()=>{
  if(typeof Chess!=="function"){status.textContent="Il motore non si è caricato. Controlla la connessione e ricarica.";return;}
  const startFen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
  const line=[["e2e4","Controlla il centro con il pedone."],["e7e5","Il Nero contesta il centro."],["g1f3","Sviluppa il cavallo e attacca e5."],["b8c6","Sviluppa il cavallo e difendi e5."],["f1c4","Punta verso f7: è l'apertura Italiana."]];
- const game=new Chess(startFen);let selected=null,targets=[],flipped=false,guided=true,progress=0;
+ const game=new Chess(startFen);let selected=null,targets=[],flipped=false,guided=true,progress=0;const snapshots=[{fen:game.fen(),progress:0,guided:true}];
  const glyph={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟︎"};
  function moveKey(m){return m.from+m.to+(m.promotion||"");}
  function validateLine(){const test=new Chess(startFen);for(const [uci] of line){const from=uci.slice(0,2),to=uci.slice(2,4),promotion=uci[4]||"q";if(!test.move({from,to,promotion},{sloppy:true}))throw Error("Sequenza della lezione non valida: "+uci);} }
@@ -40,7 +40,7 @@ window.addEventListener("DOMContentLoaded",()=>{
   const hist=game.history();movesEl.innerHTML="";for(let i=0;i<hist.length;i+=2){const li=document.createElement("li");li.textContent=(i/2+1)+". "+hist[i]+(hist[i+1]?" "+hist[i+1]:"");movesEl.appendChild(li);}
   document.getElementById("back").disabled=!hist.length;
   const next=line[progress];const turn=game.turn()==="w"?"Bianco":"Nero";
-  status.textContent=game.isCheckmate()?"Scacco matto!":game.isDraw()?"Patta.":turn+" al tratto"+(game.isCheck()?" · Scacco!":"");
+  status.textContent=game.in_checkmate()?"Scacco matto!":game.in_draw()?"Patta.":turn+" al tratto"+(game.in_check()?" · Scacco!":"");
   hint.textContent=guided&&next?"Prossima mossa guidata: "+next[0].slice(0,2)+" → "+next[0].slice(2,4)+" — "+next[1]:guided?"Lezione completata! Puoi continuare in gioco libero.":"Gioco libero: scegli un pezzo e poi una destinazione evidenziata.";
  }
  function play(from,to,promotion){
@@ -48,12 +48,12 @@ window.addEventListener("DOMContentLoaded",()=>{
   if(legal.flags.includes("p")){promotion=prompt("Promozione: q = Donna, r = Torre, b = Alfiere, n = Cavallo","q")||"q";if(!["q","r","b","n"].includes(promotion))promotion="q";}
   const played=game.move({from,to,promotion:promotion||"q"});if(!played)return;
   const expected=line[progress]?.[0];if(guided&&expected===moveKey(played))progress++;else if(guided)guided=false;
-  selected=null;targets=[];render();
+  snapshots.push({fen:game.fen(),progress,guided});selected=null;targets=[];render();
  }
- function tap(sq){if(game.isGameOver())return;const p=game.get(sq);if(selected&&targets.some(m=>m.to===sq)){play(selected,sq);return;}if(p&&p.color===game.turn()){selected=sq;targets=legalFrom(sq);}else{selected=null;targets=[];}render();}
- document.getElementById("next").addEventListener("click",()=>{if(!guided||!line[progress]){hint.textContent="Non ci sono altre mosse guidate. Puoi continuare liberamente.";return;}const u=line[progress][0],m=game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});if(!m){status.textContent="La prossima mossa non è legale in questa posizione.";return;}progress++;selected=null;targets=[];render();});
- document.getElementById("back").addEventListener("click",()=>{if(game.undo()){progress=Math.min(progress,line.findIndex((x,i)=>i>=progress));if(progress<0)progress=line.length;guided=true;selected=null;targets=[];render();}});
- document.getElementById("restart").addEventListener("click",()=>{game.reset();progress=0;guided=true;selected=null;targets=[];render();});
+ function tap(sq){if(game.game_over())return;const p=game.get(sq);if(selected&&targets.some(m=>m.to===sq)){play(selected,sq);return;}if(p&&p.color===game.turn()){selected=sq;targets=legalFrom(sq);}else{selected=null;targets=[];}render();}
+ document.getElementById("next").addEventListener("click",()=>{if(!guided||!line[progress]){hint.textContent="Non ci sono altre mosse guidate. Puoi continuare liberamente.";return;}const u=line[progress][0],m=game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});if(!m){status.textContent="La prossima mossa non è legale in questa posizione.";return;}progress++;snapshots.push({fen:game.fen(),progress,guided});selected=null;targets=[];render();});
+ document.getElementById("back").addEventListener("click",()=>{if(snapshots.length>1){snapshots.pop();const previous=snapshots[snapshots.length-1];game.load(previous.fen);progress=previous.progress;guided=previous.guided;selected=null;targets=[];render();}});
+ document.getElementById("restart").addEventListener("click",()=>{game.reset();progress=0;guided=true;snapshots.splice(0,snapshots.length,{fen:game.fen(),progress:0,guided:true});selected=null;targets=[];render();});
  document.getElementById("flip").addEventListener("click",()=>{flipped=!flipped;render();});
  document.getElementById("free").addEventListener("click",()=>{guided=false;hint.textContent="Gioco libero attivato: puoi giocare qualsiasi mossa legale.";});
  render();
