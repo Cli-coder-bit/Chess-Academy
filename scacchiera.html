@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><link rel="manifest" href="manifest.json">
+<title>Scacchiera interattiva · Chess Academy</title><link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" defer></script>
+<style>
+.lesson-wrap{width:min(760px,calc(100% - 24px));margin:28px auto 60px}.lesson-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.lesson-head h1{font-size:clamp(24px,5vw,34px);margin:0}.lesson-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,600px);aspect-ratio:1;margin:auto;border:5px solid #263a57;border-radius:8px;overflow:hidden}.sqbtn{border:0;border-radius:0;display:grid;place-items:center;min-width:0;aspect-ratio:1;padding:0;font:clamp(23px,7vw,54px)/1 "Segoe UI Symbol",serif;position:relative;touch-action:manipulation}.sqbtn.light{background:#f0d9b5}.sqbtn.dark{background:#b58863}.sqbtn.selected{box-shadow:inset 0 0 0 4px #facc15}.sqbtn.target:after{content:"";width:22%;height:22%;border-radius:50%;background:#166534;opacity:.55;position:absolute}.sqbtn.capture:after{width:88%;height:88%;background:transparent;border:4px solid #166534}.lesson-status{margin:14px auto;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--panel);max-width:600px;min-height:52px}.lesson-controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:14px 0}.lesson-controls button{min-width:100px}.lesson-note{max-width:600px;margin:12px auto;color:var(--muted);font-size:13px}.move-list{max-width:600px;margin:12px auto}.move-list ol{columns:2;padding-left:28px;color:#d4e2f5}.backlink{color:#9fc4ff;text-decoration:none;font-weight:700}@media(max-width:520px){.lesson-board{border-width:3px}.sqbtn{font-size:clamp(21px,9vw,39px)}.lesson-controls button{flex:1 1 40%}}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">♞</span><span>Chess<span class="brand-accent"> Academy</span></span></a><a class="backlink" href="index.html">← Torna all'Accademia</a></header>
+<main class="lesson-wrap">
+<div class="lesson-head"><div><p class="eyebrow">ALLENAMENTO</p><h1>Scacchiera interattiva</h1></div><span class="pill green">Mosse legali</span></div>
+<p class="muted">Gioca liberamente oppure segui la mini-lezione: apertura Italiana.</p>
+<div id="lesson-status" class="lesson-status" aria-live="polite">Caricamento della scacchiera…</div>
+<div id="lesson-board" class="lesson-board" role="group" aria-label="Scacchiera degli scacchi"></div>
+<div class="lesson-controls">
+<button class="secondary" id="back" disabled>↶ Indietro</button><button class="primary" id="next">Avanti</button><button class="secondary" id="restart">↻ Riavvia</button>
+<button class="secondary" id="flip">⇅ Ruota</button><button class="secondary" id="free">Gioco libero</button>
+</div>
+<p id="lesson-hint" class="lesson-note"></p>
+<details class="move-list"><summary>Lista mosse</summary><ol id="moves"></ol></details>
+</main>
+<script>
+window.addEventListener("DOMContentLoaded",()=>{
+ const board=document.getElementById("lesson-board"),status=document.getElementById("lesson-status"),hint=document.getElementById("lesson-hint"),movesEl=document.getElementById("moves");
+ if(typeof Chess!=="function"){status.textContent="Il motore non si è caricato. Controlla la connessione e ricarica.";return;}
+ const startFen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+ const line=[["e2e4","Controlla il centro con il pedone."],["e7e5","Il Nero contesta il centro."],["g1f3","Sviluppa il cavallo e attacca e5."],["b8c6","Sviluppa il cavallo e difendi e5."],["f1c4","Punta verso f7: è l'apertura Italiana."]];
+ const game=new Chess(startFen);let selected=null,targets=[],flipped=false,guided=true,progress=0;
+ const glyph={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟︎"};
+ function moveKey(m){return m.from+m.to+(m.promotion||"");}
+ function validateLine(){const test=new Chess(startFen);for(const [uci] of line){const from=uci.slice(0,2),to=uci.slice(2,4),promotion=uci[4]||"q";if(!test.move({from,to,promotion},{sloppy:true}))throw Error("Sequenza della lezione non valida: "+uci);} }
+ try{validateLine();}catch(e){status.textContent=e.message;return;}
+ function legalFrom(sq){return game.moves({square:sq,verbose:true});}
+ function render(){
+  board.innerHTML="";const files=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],ranks=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],pos=game.board();
+  ranks.forEach(r=>files.forEach(c=>{const sq="abcdefgh"[c]+(8-r),p=pos[r][c],b=document.createElement("button");b.type="button";b.className="sqbtn "+((r+c)%2?"dark":"light");b.textContent=p?glyph[p.color+p.type]:"";if(sq===selected)b.classList.add("selected");if(targets.some(m=>m.to===sq)){b.classList.add("target");if(p)b.classList.add("capture");}b.setAttribute("aria-label",sq+(p?" "+(p.color==="w"?"pezzo bianco":"pezzo nero"):""));b.addEventListener("click",()=>tap(sq));board.appendChild(b);}));
+  const hist=game.history();movesEl.innerHTML="";for(let i=0;i<hist.length;i+=2){const li=document.createElement("li");li.textContent=(i/2+1)+". "+hist[i]+(hist[i+1]?" "+hist[i+1]:"");movesEl.appendChild(li);}
+  document.getElementById("back").disabled=!hist.length;
+  const next=line[progress];const turn=game.turn()==="w"?"Bianco":"Nero";
+  status.textContent=game.isCheckmate()?"Scacco matto!":game.isDraw()?"Patta.":turn+" al tratto"+(game.isCheck()?" · Scacco!":"");
+  hint.textContent=guided&&next?"Prossima mossa guidata: "+next[0].slice(0,2)+" → "+next[0].slice(2,4)+" — "+next[1]:guided?"Lezione completata! Puoi continuare in gioco libero.":"Gioco libero: scegli un pezzo e poi una destinazione evidenziata.";
+ }
+ function play(from,to,promotion){
+  const legal=legalFrom(from).find(m=>m.to===to);if(!legal){status.textContent="Mossa illegale: scegli una destinazione evidenziata.";return;}
+  if(legal.flags.includes("p")){promotion=prompt("Promozione: q = Donna, r = Torre, b = Alfiere, n = Cavallo","q")||"q";if(!["q","r","b","n"].includes(promotion))promotion="q";}
+  const played=game.move({from,to,promotion:promotion||"q"});if(!played)return;
+  const expected=line[progress]?.[0];if(guided&&expected===moveKey(played))progress++;else if(guided)guided=false;
+  selected=null;targets=[];render();
+ }
+ function tap(sq){if(game.isGameOver())return;const p=game.get(sq);if(selected&&targets.some(m=>m.to===sq)){play(selected,sq);return;}if(p&&p.color===game.turn()){selected=sq;targets=legalFrom(sq);}else{selected=null;targets=[];}render();}
+ document.getElementById("next").addEventListener("click",()=>{if(!guided||!line[progress]){hint.textContent="Non ci sono altre mosse guidate. Puoi continuare liberamente.";return;}const u=line[progress][0],m=game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});if(!m){status.textContent="La prossima mossa non è legale in questa posizione.";return;}progress++;selected=null;targets=[];render();});
+ document.getElementById("back").addEventListener("click",()=>{if(game.undo()){progress=Math.min(progress,line.findIndex((x,i)=>i>=progress));if(progress<0)progress=line.length;guided=true;selected=null;targets=[];render();}});
+ document.getElementById("restart").addEventListener("click",()=>{game.reset();progress=0;guided=true;selected=null;targets=[];render();});
+ document.getElementById("flip").addEventListener("click",()=>{flipped=!flipped;render();});
+ document.getElementById("free").addEventListener("click",()=>{guided=false;hint.textContent="Gioco libero attivato: puoi giocare qualsiasi mossa legale.";});
+ render();
+});
+</script></body></html>
