@@ -4,14 +4,14 @@ const toast = (message) => { const el=$("#toast"); el.textContent=message; el.cl
 
 function showView(name){
   $$(".view").forEach(v=>v.classList.toggle("active",v.id===name));
-  $(".tab").forEach(t=>t.classList.toggle("active",t.dataset.view===name));
-  $(".bottom-nav-item").forEach(t=>t.classList.toggle("active",t.dataset.viewJump===name));
+  $$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.view===name));
+  $$(".bottom-nav-item").forEach(t=>t.classList.toggle("active",t.dataset.viewJump===name));
   window.scrollTo({top:0,behavior:"smooth"});
 }
-$(".tab").forEach(btn=>btn.addEventListener("click",()=>showView(btn.dataset.view)));
+$$(".tab").forEach(btn=>btn.addEventListener("click",()=>showView(btn.dataset.view)));
 const homeBrand=$(".brand");
 if(homeBrand)homeBrand.addEventListener("click",event=>{event.preventDefault();showView("academy");});
-$("[data-view-jump]").forEach(btn=>btn.addEventListener("click",()=>{showView(btn.dataset.viewJump);if(btn.dataset.scrollTarget)setTimeout(()=>document.getElementById(btn.dataset.scrollTarget)?.scrollIntoView({behavior:"smooth",block:"start"}),0);}));
+$$("[data-view-jump]").forEach(btn=>btn.addEventListener("click",()=>{showView(btn.dataset.viewJump);if(btn.dataset.scrollTarget)setTimeout(()=>document.getElementById(btn.dataset.scrollTarget)?.scrollIntoView({behavior:"smooth",block:"start"}),0);}));
 $$("[data-message]").forEach(btn=>btn.addEventListener("click",()=>toast(btn.dataset.message)));
 
 const STORAGE_KEY="chess_academy_profile_v1";
@@ -101,7 +101,7 @@ const coachDialogues = {
 const challengePanel = $("#coach-challenge");
 const challengeTitle = $("#challenge-title");
 const challengeLine = $("#challenge-line");
-let activeCoach = null;
+let activeCoach = Object.prototype.hasOwnProperty.call(coachDialogues, profile.selectedCoach) ? profile.selectedCoach : null;
 function showCoachLine(event) {
   if (!activeCoach || !challengePanel) return;
   const coach = coachDialogues[activeCoach];
@@ -110,14 +110,58 @@ function showCoachLine(event) {
   challengeLine.textContent = phrase || "Frase non ancora impostata per questo coach.";
   challengeLine.dataset.event = event;
 }
+const coachFooterButton = $("#coach-footer-button");
+function renderCoachFooter() {
+  if (!coachFooterButton) return;
+  coachFooterButton.replaceChildren();
+  if (!activeCoach || !coachDialogues[activeCoach]) {
+    const label = document.createElement("span");
+    label.innerHTML = "Scegli un<br>coach!";
+    coachFooterButton.append(label);
+    coachFooterButton.classList.remove("has-coach");
+    coachFooterButton.setAttribute("aria-label", "Scegli un coach");
+    return;
+  }
+  const coachButton = document.querySelector('[data-challenge-coach="' + activeCoach + '"]');
+  const avatar = coachButton?.closest(".coach-card")?.querySelector(".coach-avatar");
+  const sourceImage = avatar?.querySelector("img");
+  if (sourceImage?.getAttribute("src")) {
+    const image = document.createElement("img");
+    image.className = "coach-nav-avatar";
+    image.alt = "";
+    image.src = sourceImage.getAttribute("src");
+    coachFooterButton.append(image);
+  } else {
+    const fallback = document.createElement("span");
+    fallback.className = "coach-nav-fallback";
+    fallback.textContent = avatar?.textContent.trim() || "♟";
+    coachFooterButton.append(fallback);
+  }
+  coachFooterButton.classList.add("has-coach");
+  coachFooterButton.setAttribute("aria-label", "Sfida " + coachDialogues[activeCoach].name);
+}
 $$("[data-challenge-coach]").forEach(button => button.addEventListener("click", () => {
   activeCoach = button.dataset.challengeCoach;
-  const coach = coachDialogues[activeCoach];
-  challengePanel.hidden = false;
-  challengeTitle.textContent = "Sfida " + coach.name;
-  showCoachLine("opening");
-  challengePanel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  profile.selectedCoach = activeCoach;
+  saveProfile();
+  $$("[data-challenge-coach]").forEach(item => {
+    const selected = item.dataset.challengeCoach === activeCoach;
+    item.setAttribute("aria-pressed", String(selected));
+    item.closest(".coach-card")?.classList.toggle("coach-selected", selected);
+    item.textContent = selected ? "Coach selezionato ✓" : "Scegli questo coach";
+  });
+  renderCoachFooter();
+  toast(coachDialogues[activeCoach].name + " è il tuo coach! La sua foto è ora nel footer.");
 }));
+renderCoachFooter();
+if (activeCoach) {
+  $$("[data-challenge-coach]").forEach(item => {
+    const selected = item.dataset.challengeCoach === activeCoach;
+    item.setAttribute("aria-pressed", String(selected));
+    item.closest(".coach-card")?.classList.toggle("coach-selected", selected);
+    item.textContent = selected ? "Coach selezionato ✓" : "Scegli questo coach";
+  });
+}
 
 // Playable chessboard: the player is White and the selected coach is Black.
 const boardElement = $("#chess-board");
@@ -452,7 +496,15 @@ if(undoButton)undoButton.addEventListener("click",()=>{
   renderChessBoard();
 });
 if(flipButton)flipButton.addEventListener("click",()=>{boardFlipped=!boardFlipped;renderChessBoard();});
-$$("[data-challenge-coach]").forEach(button=>button.addEventListener("click",()=>{
-  if(!activeCoach)return;
+if (coachFooterButton) coachFooterButton.addEventListener("click", () => {
+  if (!activeCoach) {
+    toast("Scegli prima il tuo coach!");
+    return;
+  }
+  const coach = coachDialogues[activeCoach];
+  challengePanel.hidden = false;
+  challengeTitle.textContent = "Sfida " + coach.name;
+  showCoachLine("opening");
   startCoachGame();
-}));
+  challengePanel.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
