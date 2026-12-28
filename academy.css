@@ -1,1 +1,23 @@
 .academy-progress{height:10px;background:#253650;border-radius:99px;overflow:hidden}.academy-progress>span{display:block;height:100%;width:0;background:#79aaff;transition:width .2s}.academy-level-title{margin:24px 0 10px;color:#a9caff;font-size:16px}.academy-lesson-item{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin:6px 0;border:1px solid var(--line);border-radius:12px;background:#121f33;color:var(--text);text-align:left}.academy-lesson-item:hover{border-color:#80b3ff;background:#1a2e4a}.academy-lesson-number,.academy-problem-number{color:#8fbaff;font-weight:800;font-variant-numeric:tabular-nums}.academy-lesson-name{flex:1}.academy-lesson-check{font-weight:900;color:#8ee0ae}.academy-lesson-item.is-done{border-color:#47765f}.academy-detail,.academy-session,.academy-result{padding:22px;border:1px solid var(--line);border-radius:16px;background:#111d30}.academy-detail h3{font-size:25px;margin:8px 0}.academy-explanation{padding:16px;background:#192a43;border-radius:12px;margin:14px 0}.academy-example{color:#c3d0e4;font-size:14px}.academy-problem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.academy-problem-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:17px;border:1px solid var(--line);border-radius:14px;background:#121f33;color:var(--text);text-align:left}.academy-problem-card:hover{border-color:#80b3ff}.academy-problem-desc{font-size:13px;color:var(--muted)}.academy-problem-count{font-size:12px;color:#9cc0fa}.academy-answer{display:block;width:100%;padding:13px;margin:8px 0;border:1px solid #3b5272;border-radius:11px;background:#192a43;color:var(--text);text-align:left}.academy-answer:disabled{opacity:1}.academy-answer.correct{border-color:#58b987;background:#173c2c}.academy-answer.incorrect{border-color:#c76f78;background:#40242b}.academy-feedback{min-height:44px;margin:12px 0;color:#d4e2f5}.academy-hidden[hidden]{display:none!important}@media(max-width:600px){.academy-problem-grid{grid-template-columns:1fr}.academy-detail,.academy-session{padding:15px}}
+/* Problemi interattivi: esercizi originali ispirati ai temi Duolingo e Chess.com */
+.puzzle-source-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 10px;font-weight:800;color:#dce9ff}
+.puzzle-source-heading small,.puzzle-source-tag{font-size:11px;color:#9bb9e7}
+.puzzle-source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.puzzle-source-grid .academy-problem-card{min-height:145px;cursor:pointer}
+.puzzle-source-tag{margin-top:4px;padding:4px 7px;border-radius:20px;background:#1b3150}
+.puzzle-attribution{font-size:12px;color:var(--muted);line-height:1.6;margin:18px 0}
+.puzzle-attribution a{color:#a9caff;text-decoration:underline}
+#puzzle-start{margin-top:8px}
+.puzzle-progress-row{display:flex;justify-content:space-between;gap:12px;margin:12px 0 8px;font-size:13px}
+.puzzle-instruction{margin:16px 0;padding:13px;border-radius:12px;background:#192a43;color:#e3edff}
+.puzzle-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,440px);aspect-ratio:1;margin:16px auto;border:4px solid #263954;border-radius:8px;overflow:hidden}
+.puzzle-square{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;border:0;border-radius:0;padding:0;font-family:"Segoe UI Symbol","DejaVu Sans",serif;font-size:clamp(23px,7vw,48px);line-height:1}
+.puzzle-square.light{background:#f0d9b5;color:#171717}
+.puzzle-square.dark{background:#b58863;color:#171717}
+.puzzle-square.selected{box-shadow:inset 0 0 0 4px #facc15}
+.puzzle-square.legal-target:after{content:"";position:absolute;width:24%;height:24%;border-radius:50%;background:#166534;opacity:.65}
+.puzzle-square.capture-target:after{content:"";position:absolute;inset:5%;border:4px solid #166534;border-radius:50%;opacity:.7}
+.puzzle-rank,.puzzle-file{position:absolute;font:700 10px/1 sans-serif;color:#263238}
+.puzzle-rank{top:3px;left:4px}.puzzle-file{right:4px;bottom:3px}
+#puzzle-next{margin-top:12px}
+@media(max-width:600px){.puzzle-source-grid{grid-template-columns:1fr}.puzzle-board{width:min(100%,360px)}}
