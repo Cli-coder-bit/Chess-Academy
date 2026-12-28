@@ -1,0 +1,1 @@
+# Test\n\nQui verranno raccolti i test automatici del progetto. Il primo controllo statico si trova in `diagnostics/python/`.\n
