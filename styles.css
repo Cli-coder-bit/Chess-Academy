@@ -130,3 +130,9 @@ footer.bottom-nav .bottom-nav-item.coach-nav{font-size:10px!important;line-heigh
 
 /* Fix: the global mobile footer rule was forcing every footer into a column. */
 @media(max-width:720px){footer.bottom-nav{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-around!important;}}
+
+/* Coach scelto: ritratto personale nella navigazione fissa */
+.coach-card.coach-selected{border-color:#79aaff;box-shadow:0 0 0 2px #79aaff25}
+.coach-nav.has-coach{min-width:42px;width:42px;height:34px;padding:2px;overflow:hidden}
+.coach-nav-avatar{display:block;width:30px;height:30px;object-fit:cover;border-radius:50%;border:2px solid #9bc2ff}
+.coach-nav-fallback{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#294568;border:2px solid #9bc2ff;font-size:19px}
