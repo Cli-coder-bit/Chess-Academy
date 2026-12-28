@@ -25,6 +25,18 @@
     <div class="top-actions"><span class="online-dot"></span><span class="muted small">La tua accademia, senza limiti</span><button id="install-app" class="install-app-button" type="button" hidden>＋ Installa app</button></div>
   </header>
   <main class="shell">
+
+
+    <nav class="tabs" aria-label="Sezioni">
+      <button class="tab active" data-view="academy">♟ Accademia</button>
+      <button class="tab" data-view="lessons">📚 Lezioni</button>
+      <button class="tab" data-view="problems">🧩 Problemi</button>
+      <button class="tab" data-view="coaches">🧑‍🏫 Coach</button>
+      <button class="tab" data-view="nations">🌍 Nazioni</button>
+      <button class="tab" data-view="copilot">🤖 Copilot</button>
+    </nav>
+
+    <section id="academy" class="view active">
     <section class="hero home-hero">
       <div>
         <p class="welcome-text">Bentornato, <span id="home-player-name">Giocatore</span>!</p>
@@ -38,17 +50,6 @@
       <button class="home-card card-problems" type="button" data-view-jump="problems"><span class="home-card-icon">🧩</span><span>Problemi</span></button>
       <button class="home-card card-lessons" type="button" data-view-jump="lessons"><span class="home-card-icon">🎓</span><span>Lezioni</span></button>
     </section>
-
-    <nav class="tabs" aria-label="Sezioni">
-      <button class="tab active" data-view="academy">♟ Accademia</button>
-      <button class="tab" data-view="lessons">📚 Lezioni</button>
-      <button class="tab" data-view="problems">🧩 Problemi</button>
-      <button class="tab" data-view="coaches">🧑‍🏫 Coach</button>
-      <button class="tab" data-view="nations">🌍 Nazioni</button>
-      <button class="tab" data-view="copilot">🤖 Copilot</button>
-    </nav>
-
-    <section id="academy" class="view active">
       <div class="section-heading"><div><p class="eyebrow">IL TUO PERCORSO</p><h2>Continua ad allenarti</h2></div><span class="pill green">Lezioni illimitate</span></div>
       <div class="feature-grid">
         <article class="feature-card lesson-card"><div class="feature-icon">📚</div><h3>Lezioni</h3><p>Impara aperture, tattica, finali e strategia con spiegazioni passo dopo passo.</p><button class="primary" data-message="Le lezioni interattive complete saranno aggiunte nel prossimo capitolo.">Apri le lezioni</button></article>
