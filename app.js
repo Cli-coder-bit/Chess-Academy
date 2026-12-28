@@ -9,7 +9,7 @@ function showView(name){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $$(".tab").forEach(btn=>btn.addEventListener("click",()=>showView(btn.dataset.view)));
-$$("[data-view-jump]").forEach(btn=>btn.addEventListener("click",()=>showView(btn.dataset.viewJump)));
+$("[data-view-jump]").forEach(btn=>btn.addEventListener("click",()=>{showView(btn.dataset.viewJump);if(btn.dataset.scrollTarget)setTimeout(()=>document.getElementById(btn.dataset.scrollTarget)?.scrollIntoView({behavior:"smooth",block:"start"}),0);}));
 $$("[data-message]").forEach(btn=>btn.addEventListener("click",()=>toast(btn.dataset.message)));
 
 const STORAGE_KEY="chess_academy_profile_v1";
