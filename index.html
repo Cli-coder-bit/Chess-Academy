@@ -13,9 +13,11 @@
   <link rel="apple-touch-icon" href="assets/icon-192.webp">
   <meta name="description" content="Chess Academy — impara, gioca e migliora a scacchi.">
   <title>Chess Academy</title>
-  <link rel="stylesheet" href="styles.css">\n  <link rel="stylesheet" href="academy.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="academy.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" defer></script>
-  <script src="app.js" defer></script>\n  <script src="academy.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="academy.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -23,18 +25,25 @@
     <div class="top-actions"><span class="online-dot"></span><span class="muted small">La tua accademia, senza limiti</span><button id="install-app" class="install-app-button" type="button" hidden>＋ Installa app</button></div>
   </header>
   <main class="shell">
-    <section class="hero">
+    <section class="hero home-hero">
       <div>
-        <p class="eyebrow">ALLENA LA MENTE · MOSSA DOPO MOSSA</p>
-        <h1>Benvenuto in <span>Chess Academy</span></h1>
-        <p class="hero-copy">Impara, esercitati e gioca al tuo ritmo. Nessun limite giornaliero alle lezioni.</p>
+        <p class="welcome-text">Bentornato, <span id="home-player-name">Giocatore</span>!</p>
+        <p class="hero-copy">Pronto per la prossima mossa?</p>
       </div>
       <div class="hero-piece" aria-hidden="true">♟</div>
+    </section>
+    <section class="home-menu" aria-label="Menu principale">
+      <button class="home-card card-profile" type="button" data-view-jump="academy"><span class="home-card-icon">👤</span><span>Il mio profilo</span></button>
+      <button class="home-card card-coach" type="button" data-view-jump="coaches"><span class="home-card-icon">♟</span><span>Sfida un coach</span></button>
+      <button class="home-card card-problems" type="button" data-view-jump="problems"><span class="home-card-icon">🧩</span><span>Problemi</span></button>
+      <button class="home-card card-lessons" type="button" data-view-jump="lessons"><span class="home-card-icon">🎓</span><span>Lezioni</span></button>
     </section>
 
     <nav class="tabs" aria-label="Sezioni">
       <button class="tab active" data-view="academy">♟ Accademia</button>
-      <button class="tab" data-view="lessons">📚 Lezioni</button>\n      <button class="tab" data-view="problems">🧩 Problemi</button>\n      <button class="tab" data-view="coaches">🧑‍🏫 Coach</button>
+      <button class="tab" data-view="lessons">📚 Lezioni</button>
+      <button class="tab" data-view="problems">🧩 Problemi</button>
+      <button class="tab" data-view="coaches">🧑‍🏫 Coach</button>
       <button class="tab" data-view="nations">🌍 Nazioni</button>
       <button class="tab" data-view="copilot">🤖 Copilot</button>
     </nav>
@@ -55,7 +64,21 @@
       </section>
     </section>
 
-\n    <section id="lessons" class="view">\n      <div class="section-heading"><div><p class="eyebrow">PERCORSO COMPLETO</p><h2>Lezioni di scacchi</h2></div><span class="pill green">90 lezioni · senza limiti</span></div>\n      <p class="lead" id="lesson-progress">0 / 90 lezioni completate</p><div class="academy-progress"><span id="lesson-progress-bar"></span></div>\n      <div id="lesson-list-panel"><div id="lesson-catalog"></div></div>\n      <article id="lesson-detail" class="academy-detail" hidden><button id="lesson-back" class="secondary">← Tutte le lezioni</button><p class="eyebrow" id="lesson-number"></p><span class="pill" id="lesson-level"></span><h3 id="lesson-title"></h3><div class="academy-explanation" id="lesson-explanation"></div><p class="academy-example" id="lesson-example"></p><button id="lesson-complete" class="primary">Completa lezione · +100 XP</button></article>\n    </section>\n    <section id="problems" class="view">\n      <div class="section-heading"><div><p class="eyebrow">ALLENA IL CALCOLO</p><h2>Problemi e sfide</h2></div><span class="pill green">12 categorie</span></div>\n      <p class="lead">Ogni sessione contiene 4 problemi. La barra XP misura il risultato complessivo: ogni risposta corretta vale 25 XP. Puoi riprovare senza limiti.</p>\n      <div id="problem-catalog-panel"><div id="problem-catalog" class="academy-problem-grid"></div></div>\n      <article id="problem-session" class="academy-session" hidden><button id="problem-back" class="secondary">← Categorie</button><p class="eyebrow" id="problem-category"></p><h3 id="problem-counter"></h3><div class="academy-progress"><span id="problem-xp-bar"></span></div><p id="problem-xp-label" class="muted small">0 / 4 risposte corrette</p><h3 id="problem-question"></h3><div id="problem-options"></div><p id="problem-feedback" class="academy-feedback" aria-live="polite"></p><button id="problem-next" class="primary" hidden>Prossimo problema</button></article>\n      <article id="problem-result" class="academy-result" hidden><h3>Sessione completata!</h3><p id="problem-result-score"></p><button id="problem-result-back" class="primary">Torna alle categorie</button></article>\n    </section>\n    <section id="coaches" class="view">
+
+    <section id="lessons" class="view">
+      <div class="section-heading"><div><p class="eyebrow">PERCORSO COMPLETO</p><h2>Lezioni di scacchi</h2></div><span class="pill green">90 lezioni · senza limiti</span></div>
+      <p class="lead" id="lesson-progress">0 / 90 lezioni completate</p><div class="academy-progress"><span id="lesson-progress-bar"></span></div>
+      <div id="lesson-list-panel"><div id="lesson-catalog"></div></div>
+      <article id="lesson-detail" class="academy-detail" hidden><button id="lesson-back" class="secondary">← Tutte le lezioni</button><p class="eyebrow" id="lesson-number"></p><span class="pill" id="lesson-level"></span><h3 id="lesson-title"></h3><div class="academy-explanation" id="lesson-explanation"></div><p class="academy-example" id="lesson-example"></p><button id="lesson-complete" class="primary">Completa lezione · +100 XP</button></article>
+    </section>
+    <section id="problems" class="view">
+      <div class="section-heading"><div><p class="eyebrow">ALLENA IL CALCOLO</p><h2>Problemi e sfide</h2></div><span class="pill green">12 categorie</span></div>
+      <p class="lead">Ogni sessione contiene 4 problemi. La barra XP misura il risultato complessivo: ogni risposta corretta vale 25 XP. Puoi riprovare senza limiti.</p>
+      <div id="problem-catalog-panel"><div id="problem-catalog" class="academy-problem-grid"></div></div>
+      <article id="problem-session" class="academy-session" hidden><button id="problem-back" class="secondary">← Categorie</button><p class="eyebrow" id="problem-category"></p><h3 id="problem-counter"></h3><div class="academy-progress"><span id="problem-xp-bar"></span></div><p id="problem-xp-label" class="muted small">0 / 4 risposte corrette</p><h3 id="problem-question"></h3><div id="problem-options"></div><p id="problem-feedback" class="academy-feedback" aria-live="polite"></p><button id="problem-next" class="primary" hidden>Prossimo problema</button></article>
+      <article id="problem-result" class="academy-result" hidden><h3>Sessione completata!</h3><p id="problem-result-score"></p><button id="problem-result-back" class="primary">Torna alle categorie</button></article>
+    </section>
+    <section id="coaches" class="view">
       <div class="section-heading"><div><p class="eyebrow">SCEGLI CHI TI ALLENA</p><h2>I coach di Chess Academy</h2></div></div>
       <div class="coach-grid">
         <article class="coach-card"><div class="coach-avatar magnus"><img src="assets/coaches/images%20(2).jpeg" alt="" onerror="this.remove()">♔</div><div><h3>Magnus Carlsen 👑</h3><p class="elo">2200 Elo · Coach strategico</p><p>Posizionale, preciso e paziente. Ti aiuta a capire i piani della posizione.</p>
@@ -127,7 +150,12 @@
       <div class="notice compact"><strong>Privacy e limiti tecnici:</strong> la condivisione parte solo dopo il tuo clic e il consenso del browser. Questa versione mostra un'anteprima locale: non invia lo schermo a un servizio AI. L'analisi AI, il backend sicuro e il supporto alla condivisione di altre app su Android richiedono un'integrazione successiva. Le API di condivisione schermo non sono disponibili in tutti i browser o dispositivi.</div>
     </section>
   </main>
-  <footer><span>♞ Chess Academy</span><span class="muted small">Prototipo iniziale · costruito mossa dopo mossa</span></footer>
+  <footer class="bottom-nav" aria-label="Navigazione principale">
+    <button class="bottom-nav-item" type="button" data-view-jump="problems" aria-label="Problemi"><span>🧩</span></button>
+    <button class="bottom-nav-item" type="button" data-view-jump="lessons" aria-label="Lezioni"><span>🎓</span></button>
+    <button class="bottom-nav-item active" type="button" data-view-jump="academy" aria-label="Home"><span>🏠</span></button>
+    <button class="bottom-nav-item coach-nav" type="button" data-view-jump="coaches"><span>Scegli un<br>coach!</span></button>
+  </footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
