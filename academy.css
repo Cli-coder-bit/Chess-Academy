@@ -10,8 +10,8 @@
 #puzzle-start{margin-top:8px}
 .puzzle-progress-row{display:flex;justify-content:space-between;gap:12px;margin:12px 0 8px;font-size:13px}
 .puzzle-instruction{margin:16px 0;padding:13px;border-radius:12px;background:#192a43;color:#e3edff}
-.puzzle-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,440px);aspect-ratio:1;margin:16px auto;border:4px solid #263954;border-radius:8px;overflow:hidden}
-.puzzle-square{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;border:0;border-radius:0;padding:0;font-family:"Segoe UI Symbol","DejaVu Sans",serif;font-size:clamp(23px,7vw,48px);line-height:1}
+.puzzle-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:min(100%,440px);height:auto;aspect-ratio:1 / 1;margin:16px auto;border:4px solid #263954;border-radius:8px;overflow:hidden;align-content:stretch}
+.puzzle-square{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:1 / 1;border:0;border-radius:0;padding:0;font-family:"Segoe UI Symbol","DejaVu Sans",serif;font-size:clamp(23px,7vw,48px);line-height:1}
 .puzzle-square.light{background:#f0d9b5;color:#171717}
 .puzzle-square.dark{background:#b58863;color:#171717}
 .puzzle-square.selected{box-shadow:inset 0 0 0 4px #facc15}
