@@ -8,7 +8,9 @@ function showView(name){
   $(".bottom-nav-item").forEach(t=>t.classList.toggle("active",t.dataset.viewJump===name));
   window.scrollTo({top:0,behavior:"smooth"});
 }
-$$(".tab").forEach(btn=>btn.addEventListener("click",()=>showView(btn.dataset.view)));
+$(".tab").forEach(btn=>btn.addEventListener("click",()=>showView(btn.dataset.view)));
+const homeBrand=$(".brand");
+if(homeBrand)homeBrand.addEventListener("click",event=>{event.preventDefault();showView("academy");});
 $("[data-view-jump]").forEach(btn=>btn.addEventListener("click",()=>{showView(btn.dataset.viewJump);if(btn.dataset.scrollTarget)setTimeout(()=>document.getElementById(btn.dataset.scrollTarget)?.scrollIntoView({behavior:"smooth",block:"start"}),0);}));
 $$("[data-message]").forEach(btn=>btn.addEventListener("click",()=>toast(btn.dataset.message)));
 
