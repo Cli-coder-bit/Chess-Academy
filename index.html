@@ -18,6 +18,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" defer></script>
   <script src="app.js" defer></script>
   <script src="academy.js" defer></script>
+  <script src="problems.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -67,7 +68,37 @@
     <section id="problems" class="view">
       <div class="section-heading"><div><p class="eyebrow">ALLENA IL CALCOLO</p><h2>Problemi e sfide</h2></div><span class="pill green">12 categorie</span></div>
       <p class="lead">Ogni sessione contiene 4 problemi. La barra XP misura il risultato complessivo: ogni risposta corretta vale 25 XP. Puoi riprovare senza limiti.</p>
-      <div id="problem-catalog-panel"><div id="problem-catalog" class="academy-problem-grid"></div></div>
+      <div id="puzzle-app">
+        <div id="puzzle-catalog">
+          <div class="puzzle-source-heading"><span>🦉 Percorso Duolingo · Fondamentali</span><small>2 esercizi</small></div>
+          <div class="puzzle-source-grid">
+            <button class="academy-problem-card" data-puzzle="0"><span class="academy-problem-number">01</span><strong>Cattura e attacca</strong><span class="academy-problem-desc">Elimina il pezzo che minaccia il tuo re.</span><span class="puzzle-source-tag">Tema didattico Duolingo</span></button>
+            <button class="academy-problem-card" data-puzzle="1"><span class="academy-problem-number">02</span><strong>Promozione del pedone</strong><span class="academy-problem-desc">Porta il pedone all'ultima traversa.</span><span class="puzzle-source-tag">Tema didattico Duolingo</span></button>
+          </div>
+          <div class="puzzle-source-heading"><span>♟️ Percorso Chess.com · Tattiche</span><small>2 esercizi</small></div>
+          <div class="puzzle-source-grid">
+            <button class="academy-problem-card" data-puzzle="2"><span class="academy-problem-number">03</span><strong>Scacco matto in una</strong><span class="academy-problem-desc">Trova la mossa che conclude la partita.</span><span class="puzzle-source-tag">Tema tattico Chess.com</span></button>
+            <button class="academy-problem-card" data-puzzle="3"><span class="academy-problem-number">04</span><strong>Forchetta di cavallo</strong><span class="academy-problem-desc">Attacca il re e la donna con una sola mossa.</span><span class="puzzle-source-tag">Tema tattico Chess.com</span></button>
+          </div>
+          <p class="puzzle-attribution">Posizioni originali create per Chess Academy, ispirate agli argomenti didattici delle piattaforme. <a href="https://blog.duolingo.com/chess-course/" target="_blank" rel="noopener">Corso Duolingo</a> · <a href="https://www.chess.com/terms/chess-tactics" target="_blank" rel="noopener">Tattiche Chess.com</a>.</p>
+          <button id="puzzle-start" class="primary">Inizia sessione · 4 problemi</button>
+        </div>
+        <article id="puzzle-session" class="academy-session" hidden>
+          <button id="puzzle-back" class="secondary">← Torna ai problemi</button>
+          <p class="eyebrow" id="puzzle-source"></p><h3 id="puzzle-title"></h3>
+          <div class="puzzle-progress-row"><span id="puzzle-count">Problema 1 di 4</span><strong id="puzzle-xp-label">0 / 100 XP</strong></div>
+          <div class="academy-progress"><span id="puzzle-xp-bar"></span></div>
+          <p id="puzzle-instruction" class="puzzle-instruction"></p>
+          <div id="puzzle-board" class="puzzle-board" role="group" aria-label="Scacchiera del problema"></div>
+          <p id="puzzle-status" class="academy-feedback" aria-live="polite">Seleziona un pezzo bianco e poi la casella di destinazione.</p>
+          <button id="puzzle-next" class="primary" hidden>Prossimo problema</button>
+        </article>
+        <article id="puzzle-result" class="academy-result" hidden>
+          <h3>Sessione completata!</h3><p id="puzzle-result-score"></p>
+          <button id="puzzle-result-back" class="primary">Torna ai problemi</button>
+        </article>
+      </div>
+      <div id="problem-catalog-panel" hidden><div id="problem-catalog" class="academy-problem-grid"></div></div>
       <article id="problem-session" class="academy-session" hidden><button id="problem-back" class="secondary">← Categorie</button><p class="eyebrow" id="problem-category"></p><h3 id="problem-counter"></h3><div class="academy-progress"><span id="problem-xp-bar"></span></div><p id="problem-xp-label" class="muted small">0 / 4 risposte corrette</p><h3 id="problem-question"></h3><div id="problem-options"></div><p id="problem-feedback" class="academy-feedback" aria-live="polite"></p><button id="problem-next" class="primary" hidden>Prossimo problema</button></article>
       <article id="problem-result" class="academy-result" hidden><h3>Sessione completata!</h3><p id="problem-result-score"></p><button id="problem-result-back" class="primary">Torna alle categorie</button></article>
     </section>
