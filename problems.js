@@ -85,8 +85,8 @@ function renderBoard(){
  }
 }
 function renderProgress(){
- $("#puzzle-xp-bar").style.width=xp+"%";
- $("#puzzle-xp-label").textContent=xp+" / 100 XP";
+ $("#puzzle-xp-bar").style.width=(xp/(puzzles.length*25)*100)+"%";
+ $("#puzzle-xp-label").textContent=xp+" / "+(puzzles.length*25)+" XP";
  $("#puzzle-count").textContent="Problema "+(index+1)+" di "+puzzles.length;
 }
 function startOne(i){
@@ -119,7 +119,7 @@ function squareClick(name){
 }
 function finish(){
  session=false;$("#puzzle-session").hidden=true;$("#puzzle-result").hidden=false;
- $("#puzzle-result-score").textContent=xp+" / 100 XP · "+(xp/25)+" problemi risolti correttamente.";
+ $("#puzzle-result-score").textContent=xp+" / "+(puzzles.length*25)+" XP · "+(xp/25)+" problemi risolti correttamente.";
  try{const key="chess_academy_profile_v1",profile=JSON.parse(localStorage.getItem(key)||"{}");profile.xp=(profile.xp||0)+xp;profile.problemSessions=(profile.problemSessions||0)+1;localStorage.setItem(key,JSON.stringify(profile));}catch(e){}
 }
 function back(){session=false;$("#puzzle-session").hidden=true;$("#puzzle-result").hidden=true;$("#puzzle-catalog").hidden=false;}
