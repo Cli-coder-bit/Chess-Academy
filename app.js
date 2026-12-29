@@ -233,6 +233,14 @@ const pieceGlyphs = {
   w: {k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:""},
   b: {k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:""}
 };
+function createQueenSvg(color){
+  const white=color==="w",fill=white?"#ffffff":"#000000",stroke=white?"#000000":"#ffffff";
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 400 400");svg.setAttribute("class","chess-queen-svg");svg.setAttribute("aria-hidden","true");
+  svg.innerHTML='<g fill="'+fill+'" stroke="'+stroke+'" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M85 245L48 118L128 228L124 85L174 220L200 85L226 220L276 85L272 228L352 118L315 245Z"/><circle cx="46" cy="92" r="24"/><circle cx="123" cy="60" r="24"/><circle cx="200" cy="60" r="24"/><circle cx="277" cy="60" r="24"/><circle cx="354" cy="92" r="24"/><path d="M82 242C150 220 250 220 318 242C318 258 304 268 298 282C235 266 165 266 102 282C96 268 82 258 82 242Z"/><path d="M102 282C165 266 235 266 298 282L314 316C240 298 160 298 86 316Z"/><path d="M86 316C160 298 240 298 314 316C320 326 314 336 306 340C316 346 318 360 306 368C245 376 155 376 94 368C82 360 84 346 94 340C86 336 80 326 86 316Z"/></g>';
+  svg.style.width="88%";svg.style.height="88%";svg.style.pointerEvents="none";
+  return svg;
+}
 function createKingSvg(color){
   const white=color==="w",fill=white?"#ffffff":"#000000",cut=white?"#1c222e":"#ffffff";
   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
@@ -343,7 +351,7 @@ function renderChessBoard(){
     if(selectedSquare===square)button.classList.add("selected");
     if(legalTargets.includes(square))button.classList.add("legal-target");
     if(legalTargets.includes(square)&&piece)button.classList.add("capture-target");
-    if(piece){if(piece.type==="p")button.appendChild(createPawnSvg(piece.color));else if(piece.type==="b")button.appendChild(createBishopSvg(piece.color));else if(piece.type==="k")button.appendChild(createKingSvg(piece.color));else button.textContent=pieceGlyphs[piece.color][piece.type];}
+    if(piece){if(piece.type==="p")button.appendChild(createPawnSvg(piece.color));else if(piece.type==="b")button.appendChild(createBishopSvg(piece.color));else if(piece.type==="k")button.appendChild(createKingSvg(piece.color));else if(piece.type==="q")button.appendChild(createQueenSvg(piece.color));else button.textContent=pieceGlyphs[piece.color][piece.type];}
     button.disabled=coachThinking||gameFinished||chessGame.turn()!=="w";
     button.addEventListener("click",()=>handleBoardSquare(square));
     boardElement.appendChild(button);
