@@ -30,6 +30,14 @@ window.addEventListener("DOMContentLoaded",()=>{
  const line=[["e2e4","Controlla il centro con il pedone."],["e7e5","Il Nero contesta il centro."],["g1f3","Sviluppa il cavallo e attacca e5."],["b8c6","Sviluppa il cavallo e difendi e5."],["f1c4","Punta verso f7: è l'apertura Italiana."]];
  const game=new Chess(startFen);let selected=null,targets=[],flipped=false,guided=true,progress=0;const snapshots=[{fen:game.fen(),progress:0,guided:true}];
  const glyph={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:""};
+ function createKingSvg(color){
+  const white=color==="w",fill=white?"#ffffff":"#000000",cut=white?"#1c222e":"#ffffff";
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 400 400");svg.setAttribute("class","lesson-king-svg");svg.setAttribute("aria-hidden","true");
+  svg.innerHTML='<g fill="' + fill + '"><rect x="193" y="10" width="14" height="72"/><rect x="165" y="29" width="70" height="14"/><path d="M200 76C226 76 240 105 234 146C232 158 228 172 223 185C256 140 305 116 345 118C382 120 400 155 390 195C380 232 345 262 333 288L330 370C270 396 130 396 70 370L67 288C55 262 20 232 10 195C0 155 18 120 55 118C95 116 144 140 177 185C172 172 168 158 166 146C160 105 174 76 200 76Z"/></g><g fill="none" stroke="' + cut + '" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M200 88C218 88 228 112 222 146C218 168 208 192 200 212C192 192 182 168 178 146C172 112 182 88 200 88Z"/><path d="M192 256C190 195 132 132 62 128C28 126 12 156 20 192C29 226 62 254 75 280"/><path d="M208 256C210 195 268 132 338 128C372 126 388 156 380 192C371 226 338 254 325 280"/><path d="M75 280C145 258 255 258 325 280"/><path d="M77 322C148 300 252 300 323 322"/><path d="M79 362C150 340 250 340 321 362"/></g>';
+  svg.style.width="88%";svg.style.height="88%";svg.style.pointerEvents="none";
+  return svg;
+ }
  function createBishopSvg(color){
   const white=color==="w",fill=white?"#ffffff":"#1c222e",dark=white?"#1c222e":"#ffffff";
   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
@@ -52,7 +60,7 @@ window.addEventListener("DOMContentLoaded",()=>{
  function legalFrom(sq){return game.moves({square:sq,verbose:true});}
  function render(){
   board.innerHTML="";const files=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],ranks=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],pos=game.board();
-  ranks.forEach(r=>files.forEach(c=>{const sq="abcdefgh"[c]+(8-r),p=pos[r][c],b=document.createElement("button");b.type="button";b.className="sqbtn "+((r+c)%2?"dark":"light");if(p){if(p.type==="p")b.appendChild(createPawnSvg(p.color));else if(p.type==="b")b.appendChild(createBishopSvg(p.color));else b.textContent=glyph[p.color+p.type];}if(sq===selected)b.classList.add("selected");if(targets.some(m=>m.to===sq)){b.classList.add("target");if(p)b.classList.add("capture");}b.setAttribute("aria-label",sq+(p?" "+(p.color==="w"?"pezzo bianco":"pezzo nero"):""));b.addEventListener("click",()=>tap(sq));board.appendChild(b);}));
+  ranks.forEach(r=>files.forEach(c=>{const sq="abcdefgh"[c]+(8-r),p=pos[r][c],b=document.createElement("button");b.type="button";b.className="sqbtn "+((r+c)%2?"dark":"light");if(p){if(p.type==="p")b.appendChild(createPawnSvg(p.color));else if(p.type==="b")b.appendChild(createBishopSvg(p.color));else if(p.type==="k")b.appendChild(createKingSvg(p.color));else b.textContent=glyph[p.color+p.type];}if(sq===selected)b.classList.add("selected");if(targets.some(m=>m.to===sq)){b.classList.add("target");if(p)b.classList.add("capture");}b.setAttribute("aria-label",sq+(p?" "+(p.color==="w"?"pezzo bianco":"pezzo nero"):""));b.addEventListener("click",()=>tap(sq));board.appendChild(b);}));
   const hist=game.history();movesEl.innerHTML="";for(let i=0;i<hist.length;i+=2){const li=document.createElement("li");li.textContent=(i/2+1)+". "+hist[i]+(hist[i+1]?" "+hist[i+1]:"");movesEl.appendChild(li);}
   document.getElementById("back").disabled=!hist.length;
   const next=line[progress];const turn=game.turn()==="w"?"Bianco":"Nero";
