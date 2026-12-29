@@ -230,9 +230,17 @@ if(removeBoardPhotoButton)removeBoardPhotoButton.addEventListener("click",()=>{
   toast("Foto rimossa. Tema classico ripristinato.");
 });
 const pieceGlyphs = {
-  w: {k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},
-  b: {k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}
+  w: {k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:""},
+  b: {k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:""}
 };
+function createPawnSvg(color){
+  const white=color==="w",fill=white?"#fffaf0":"#20242c",stroke=white?"#343434":"#f2eee5";
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 400 400");svg.setAttribute("class","chess-pawn-svg");svg.setAttribute("aria-hidden","true");
+  svg.innerHTML='<g fill="'+fill+'" stroke="'+stroke+'" stroke-width="4" stroke-linejoin="round"><circle cx="200" cy="88" r="52"/><rect x="148" y="144" width="104" height="16" rx="8"/><path d="M164 164H236C236 230 240 285 256 320H144C160 285 164 230 164 164Z"/><rect x="128" y="324" width="144" height="16" rx="8"/><rect x="108" y="344" width="184" height="28" rx="14"/></g>';
+  svg.style.width="78%";svg.style.height="78%";svg.style.pointerEvents="none";
+  return svg;
+}
 const pieceValues = {p:100,n:320,b:335,r:500,q:900,k:20000};
 let chessGame = null;
 let selectedSquare = null;
@@ -319,7 +327,7 @@ function renderChessBoard(){
     if(selectedSquare===square)button.classList.add("selected");
     if(legalTargets.includes(square))button.classList.add("legal-target");
     if(legalTargets.includes(square)&&piece)button.classList.add("capture-target");
-    if(piece)button.textContent=pieceGlyphs[piece.color][piece.type];
+    if(piece){if(piece.type==="p")button.appendChild(createPawnSvg(piece.color));else button.textContent=pieceGlyphs[piece.color][piece.type];}
     button.disabled=coachThinking||gameFinished||chessGame.turn()!=="w";
     button.addEventListener("click",()=>handleBoardSquare(square));
     boardElement.appendChild(button);
