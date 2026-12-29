@@ -233,6 +233,14 @@ const pieceGlyphs = {
   w: {k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:""},
   b: {k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:""}
 };
+function createRookSvg(color){
+  const white=color==="w",main=white?"#ffffff":"#000000",accent=white?"#222222":"#ffffff";
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 400 400");svg.setAttribute("class","chess-rook-svg");svg.setAttribute("aria-hidden","true");
+  svg.innerHTML='<g fill="'+main+'"><path d="M122 315H278V335C278 362 122 362 122 335Z"/><ellipse cx="200" cy="315" rx="78" ry="22"/><ellipse cx="200" cy="310" rx="74" ry="19"/><path d="M125 304C125 280 142 272 145 262H255C258 272 275 280 275 304C275 328 125 328 125 304Z"/><ellipse cx="200" cy="264" rx="61" ry="18"/><ellipse cx="200" cy="255" rx="57" ry="16"/><path d="M159 125H241C240 175 243 220 251 252C230 264 170 264 149 252C157 220 160 175 159 125Z"/><ellipse cx="200" cy="117" rx="56" ry="17"/><ellipse cx="200" cy="107" rx="56" ry="16"/><ellipse cx="200" cy="60" rx="59" ry="14"/><path d="M145 60H255L252 95H148Z"/><path d="M180 46C193 45 207 45 220 46V62H180Z"/><path d="M138 56C145 53 156 51 166 50V68C172 69 177 69 182 69V51C194 50 206 50 218 51V69C223 69 228 69 234 68V50C244 51 255 53 262 56L259 101C240 116 160 116 141 101Z"/></g><g fill="'+accent+'"><ellipse cx="200" cy="314" rx="73" ry="19"/><path d="M130 301C130 284 144 276 148 266L164 268C158 280 148 288 151 305C153 314 165 318 178 320C148 319 130 312 130 301Z"/></g><g fill="none" stroke="'+accent+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M178 321C228 323 270 314 270 300C270 288 260 280 253 273"/><path d="M143 263C143 277 257 277 257 263"/><path d="M147 254C147 267 253 267 253 254"/><path d="M163 130L178 132C179 180 177 222 173 255C164 254 157 252 153 249C160 218 163 175 163 130Z" fill="'+accent+'" stroke="none"/><path d="M236 130C235 178 238 220 246 249C228 258 195 260 173 256"/><path d="M148 116C148 130 252 130 252 116"/><path d="M148 106C148 119 252 119 252 106"/><path d="M182 58L182 48C194 47 206 47 218 48L218 58"/><path d="M143 58C149 55 156 54 163 53L163 71C170 72 177 72 185 72V54C195 53 205 53 215 54V72C223 72 230 72 237 71V53C244 54 251 55 257 58L254 98C236 112 164 112 146 98Z"/><path d="M142 56C149 53 157 52 165 51"/><path d="M235 51C243 52 251 53 258 56"/></g>';
+  svg.style.width="88%";svg.style.height="88%";svg.style.pointerEvents="none";
+  return svg;
+}
 function createQueenSvg(color){
   const white=color==="w",fill=white?"#ffffff":"#000000",stroke=white?"#000000":"#ffffff";
   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
@@ -351,7 +359,7 @@ function renderChessBoard(){
     if(selectedSquare===square)button.classList.add("selected");
     if(legalTargets.includes(square))button.classList.add("legal-target");
     if(legalTargets.includes(square)&&piece)button.classList.add("capture-target");
-    if(piece){if(piece.type==="p")button.appendChild(createPawnSvg(piece.color));else if(piece.type==="b")button.appendChild(createBishopSvg(piece.color));else if(piece.type==="k")button.appendChild(createKingSvg(piece.color));else if(piece.type==="q")button.appendChild(createQueenSvg(piece.color));else button.textContent=pieceGlyphs[piece.color][piece.type];}
+    if(piece){if(piece.type==="p")button.appendChild(createPawnSvg(piece.color));else if(piece.type==="b")button.appendChild(createBishopSvg(piece.color));else if(piece.type==="k")button.appendChild(createKingSvg(piece.color));else if(piece.type==="q")button.appendChild(createQueenSvg(piece.color));else if(piece.type==="r")button.appendChild(createRookSvg(piece.color));else button.textContent=pieceGlyphs[piece.color][piece.type];}
     button.disabled=coachThinking||gameFinished||chessGame.turn()!=="w";
     button.addEventListener("click",()=>handleBoardSquare(square));
     boardElement.appendChild(button);
