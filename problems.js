@@ -10,6 +10,12 @@ const puzzles=[
 const svgNS="http://www.w3.org/2000/svg";
 function pieceSvg(piece){
  const white=piece.color==="w",fill=white?"#fffaf0":"#20242c",stroke=white?"#343434":"#f2eee5";
+ if(piece.type==="p"){
+  const svg=document.createElementNS(svgNS,"svg");
+  svg.setAttribute("viewBox","0 0 100 100");svg.setAttribute("class","puzzle-piece-svg");svg.setAttribute("aria-hidden","true");
+  svg.innerHTML='<g fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.2" stroke-linejoin="round"><circle cx="50" cy="22" r="13"/><rect x="37" y="36" width="26" height="4" rx="2"/><path d="M41 41H59C59 57.5 60 71.25 64 80H36C40 71.25 41 57.5 41 41Z"/><rect x="32" y="81" width="36" height="4" rx="2"/><rect x="27" y="86" width="46" height="7" rx="3.5"/></g>';
+  return svg;
+ }
  const tops={
   k:'<path d="M50 7V25 M39 16H61" stroke="CURRENT" stroke-width="6" stroke-linecap="round"/><path d="M36 31Q50 22 64 31L68 45H32Z"/>',
   q:'<path d="M31 38L25 17L39 29L50 10L61 29L75 17L69 38Z"/><circle cx="25" cy="14" r="5"/><circle cx="50" cy="7" r="5"/><circle cx="75" cy="14" r="5"/>',
