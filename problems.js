@@ -5,7 +5,9 @@ const puzzles=[
  {source:"DUOLINGO CHESS · CATTURA E ATTACCA",title:"Elimina la minaccia",instruction:"Il cavallo nero sta dando scacco al tuo re. Catturalo con la regina.",fen:"4k3/8/8/8/8/5n2/6Q1/4K3 w - - 0 1",solution:"g2f3",explanation:"Ottimo! La regina cattura il cavallo che dava scacco. Prima di tutto, quando il re è sotto scacco, devi risolvere la minaccia."},
  {source:"DUOLINGO CHESS · PROMOZIONE",title:"Promuovi il pedone",instruction:"Il tuo pedone è arrivato sulla settima traversa. Portalo in promozione e scegli la regina.",fen:"7k/P7/8/8/8/8/8/4K3 w - - 0 1",solution:"a7a8q",explanation:"Esatto! Il pedone raggiunge l'ultima traversa e si promuove. Puoi scegliere regina, torre, alfiere o cavallo."},
  {source:"CHESS.COM · SCACCO MATTO",title:"Matto in una mossa",instruction:"Il Bianco muove e dà scacco matto in una sola mossa.",fen:"7k/8/5KQ1/8/8/8/8/8 w - - 0 1",solution:"g6g7",explanation:"Scacco matto! La regina dà scacco al re nero e il re bianco protegge la regina su g7."},
- {source:"CHESS.COM · FORCHETTA",title:"Forchetta di cavallo",instruction:"Sposta il cavallo in modo da attaccare contemporaneamente il re e la donna nera.",fen:"3q3k/8/8/4N3/8/8/8/K7 w - - 0 1",solution:"e5f7",explanation:"Perfetto! Da f7 il cavallo dà scacco al re in h8 e attacca anche la donna in d8: è una forchetta."}
+ {source:"CHESS.COM · FORCHETTA",title:"Forchetta di cavallo",instruction:"Sposta il cavallo in modo da attaccare contemporaneamente il re e la donna nera.",fen:"3q3k/8/8/4N3/8/8/8/K7 w - - 0 1",solution:"e5f7",explanation:"Perfetto! Da f7 il cavallo dà scacco al re in h8 e attacca anche la donna in d8: è una forchetta."},
+ {source:"CHESS.COM · INFILATA",title:"Infilata di torre",instruction:"Sposta la torre sulla colonna e: dai scacco al re nero e metti la donna dietro il re sotto attacco.",fen:"4q3/8/4k3/8/8/8/R7/K7 w - - 0 1",solution:"a2e2",explanation:"Esatto! La torre dà scacco al re sulla colonna e. Quando il re si sposta, la donna nera dietro di lui resta esposta: questa tattica si chiama infilata."}
+];
 ];
 const svgNS="http://www.w3.org/2000/svg";
 function pieceSvg(piece){
@@ -85,7 +87,7 @@ function renderBoard(){
 function renderProgress(){
  $("#puzzle-xp-bar").style.width=xp+"%";
  $("#puzzle-xp-label").textContent=xp+" / 100 XP";
- $("#puzzle-count").textContent="Problema "+(index+1)+" di 4";
+ $("#puzzle-count").textContent="Problema "+(index+1)+" di "+puzzles.length;
 }
 function startOne(i){
  index=i;xp=0;session=true;$("#puzzle-catalog").hidden=true;$("#puzzle-result").hidden=true;$("#puzzle-session").hidden=false;loadPuzzle();
@@ -94,7 +96,7 @@ function loadPuzzle(){
  const p=puzzles[index];game=new Chess(p.fen);selected=null;solved=false;
  $("#puzzle-source").textContent=p.source;$("#puzzle-title").textContent=p.title;$("#puzzle-instruction").textContent=p.instruction;
  $("#puzzle-status").textContent="Seleziona un pezzo bianco e poi la casella di destinazione.";
- $("#puzzle-next").hidden=true;$("#puzzle-next").textContent=index===3?"Termina sessione":"Prossimo problema";
+ $("#puzzle-next").hidden=true;$("#puzzle-next").textContent=index===puzzles.length-1?"Termina sessione":"Prossimo problema";
  renderProgress();renderBoard();
 }
 function squareClick(name){
@@ -123,7 +125,7 @@ function finish(){
 function back(){session=false;$("#puzzle-session").hidden=true;$("#puzzle-result").hidden=true;$("#puzzle-catalog").hidden=false;}
 $("#puzzle-start").addEventListener("click",()=>startOne(0));
 document.querySelectorAll("[data-puzzle]").forEach(b=>b.addEventListener("click",()=>startOne(Number(b.dataset.puzzle))));
-$("#puzzle-next").addEventListener("click",()=>{if(index<3){index++;loadPuzzle();}else finish();});
+$("#puzzle-next").addEventListener("click",()=>{if(index<puzzles.length-1){index++;loadPuzzle();}else finish();});
 $("#puzzle-back").addEventListener("click",back);
 $("#puzzle-result-back").addEventListener("click",back);
 if(typeof Chess!=="function"){$("#puzzle-start").disabled=true;$("#puzzle-status")&&($("#puzzle-status").textContent="Motore scacchistico non disponibile. Ricarica la pagina.");}
