@@ -10,6 +10,12 @@ const puzzles=[
 const svgNS="http://www.w3.org/2000/svg";
 function pieceSvg(piece){
  const white=piece.color==="w",fill=white?"#fffaf0":"#20242c",stroke=white?"#343434":"#f2eee5";
+ if(piece.type==="n"){
+  const svg=document.createElementNS(svgNS,"svg");
+  svg.setAttribute("viewBox","0 0 400 400");svg.setAttribute("class","puzzle-piece-svg");svg.setAttribute("aria-hidden","true");
+  svg.innerHTML='<g fill="${fill}"><path d="M116 320H284V340C284 368 116 368 116 340Z"/><ellipse cx="200" cy="320" rx="84" ry="23"/><ellipse cx="200" cy="319" rx="79" ry="20" fill="${stroke}"/><ellipse cx="200" cy="315" rx="80" ry="20"/><path d="M120 308C120 282 140 274 144 264H256C260 274 280 282 280 308C280 334 120 334 120 308Z"/><ellipse cx="200" cy="264" rx="64" ry="18"/><path d="M146 258C146 218 162 186 184 158C162 162 142 174 122 184C106 192 92 184 88 168C84 154 94 142 106 130C122 114 134 94 148 76L146 46L168 62C174 54 180 46 186 42L192 64C232 72 268 106 274 162C278 202 266 234 256 258C230 270 170 270 146 258Z"/></g><g fill="${stroke}"><path d="M125 305C125 288 140 278 146 268L164 270C156 282 146 290 150 308C152 318 165 322 180 325C146 324 125 316 125 305Z"/><path d="M152 254C152 216 168 184 192 154L204 156C182 186 170 218 172 258C164 257 157 256 152 254Z"/><path d="M108 134C122 120 134 102 146 84L154 90C142 108 128 124 114 138C104 148 96 156 98 166C92 160 96 146 108 134Z"/><circle cx="144" cy="108" r="5.5"/></g><g fill="none" stroke="${stroke}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M180 326C232 328 275 318 275 304C275 292 265 284 257 276"/><path d="M140 263C140 277 260 277 260 263"/><path d="M196 72C230 80 260 112 265 162C268 198 258 228 249 252C228 262 195 264 172 260"/><path d="M104 166C108 160 114 162 114 168"/><path d="M102 178C118 174 134 164 148 156"/></g><circle cx="143" cy="108" r="2.5" fill="${fill}"/>';
+  return svg;
+ }
  if(piece.type==="r"){
   const svg=document.createElementNS(svgNS,"svg");
   svg.setAttribute("viewBox","0 0 400 400");svg.setAttribute("class","puzzle-piece-svg");svg.setAttribute("aria-hidden","true");
