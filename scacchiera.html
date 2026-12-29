@@ -29,14 +29,22 @@ window.addEventListener("DOMContentLoaded",()=>{
  const startFen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
  const line=[["e2e4","Controlla il centro con il pedone."],["e7e5","Il Nero contesta il centro."],["g1f3","Sviluppa il cavallo e attacca e5."],["b8c6","Sviluppa il cavallo e difendi e5."],["f1c4","Punta verso f7: è l'apertura Italiana."]];
  const game=new Chess(startFen);let selected=null,targets=[],flipped=false,guided=true,progress=0;const snapshots=[{fen:game.fen(),progress:0,guided:true}];
- const glyph={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟︎"};
+ const glyph={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:""};
+ function createPawnSvg(color){
+  const white=color==="w",fill=white?"#fffaf0":"#20242c",stroke=white?"#343434":"#f2eee5";
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 400 400");svg.setAttribute("class","lesson-pawn-svg");svg.setAttribute("aria-hidden","true");
+  svg.innerHTML='<g fill="'+fill+'" stroke="'+stroke+'" stroke-width="4" stroke-linejoin="round"><circle cx="200" cy="88" r="52"/><rect x="148" y="144" width="104" height="16" rx="8"/><path d="M164 164H236C236 230 240 285 256 320H144C160 285 164 230 164 164Z"/><rect x="128" y="324" width="144" height="16" rx="8"/><rect x="108" y="344" width="184" height="28" rx="14"/></g>';
+  svg.style.width="78%";svg.style.height="78%";svg.style.pointerEvents="none";
+  return svg;
+ }
  function moveKey(m){return m.from+m.to+(m.promotion||"");}
  function validateLine(){const test=new Chess(startFen);for(const [uci] of line){const from=uci.slice(0,2),to=uci.slice(2,4),promotion=uci[4]||"q";if(!test.move({from,to,promotion},{sloppy:true}))throw Error("Sequenza della lezione non valida: "+uci);} }
  try{validateLine();}catch(e){status.textContent=e.message;return;}
  function legalFrom(sq){return game.moves({square:sq,verbose:true});}
  function render(){
   board.innerHTML="";const files=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],ranks=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],pos=game.board();
-  ranks.forEach(r=>files.forEach(c=>{const sq="abcdefgh"[c]+(8-r),p=pos[r][c],b=document.createElement("button");b.type="button";b.className="sqbtn "+((r+c)%2?"dark":"light");b.textContent=p?glyph[p.color+p.type]:"";if(sq===selected)b.classList.add("selected");if(targets.some(m=>m.to===sq)){b.classList.add("target");if(p)b.classList.add("capture");}b.setAttribute("aria-label",sq+(p?" "+(p.color==="w"?"pezzo bianco":"pezzo nero"):""));b.addEventListener("click",()=>tap(sq));board.appendChild(b);}));
+  ranks.forEach(r=>files.forEach(c=>{const sq="abcdefgh"[c]+(8-r),p=pos[r][c],b=document.createElement("button");b.type="button";b.className="sqbtn "+((r+c)%2?"dark":"light");if(p){if(p.type==="p")b.appendChild(createPawnSvg(p.color));else b.textContent=glyph[p.color+p.type];}if(sq===selected)b.classList.add("selected");if(targets.some(m=>m.to===sq)){b.classList.add("target");if(p)b.classList.add("capture");}b.setAttribute("aria-label",sq+(p?" "+(p.color==="w"?"pezzo bianco":"pezzo nero"):""));b.addEventListener("click",()=>tap(sq));board.appendChild(b);}));
   const hist=game.history();movesEl.innerHTML="";for(let i=0;i<hist.length;i+=2){const li=document.createElement("li");li.textContent=(i/2+1)+". "+hist[i]+(hist[i+1]?" "+hist[i+1]:"");movesEl.appendChild(li);}
   document.getElementById("back").disabled=!hist.length;
   const next=line[progress];const turn=game.turn()==="w"?"Bianco":"Nero";
