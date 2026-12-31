@@ -111,3 +111,20 @@ footer.bottom-nav .bottom-nav-item.coach-nav{font-size:10px!important;line-heigh
 .coach-nav-fallback{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#294568;border:2px solid #9bc2ff;font-size:19px}
 /* FIX DESKTOP: keep the bottom navigation full-width on every screen size. */
 @media(min-width:721px){footer.bottom-nav{left:0!important;right:0!important;width:100%!important;transform:none!important;border-radius:0!important;}}
+
+/* Restore board theme and photo-upload styling. */
+.chess-board[data-theme="classic"] .chess-square.light{background:#e8dfc9;color:#202b3c}
+.chess-board[data-theme="classic"] .chess-square.dark{background:#7794a8;color:#101a28}
+.chess-board[data-theme="green"] .chess-square.light{background:#eeeed2;color:#253321}
+.chess-board[data-theme="green"] .chess-square.dark{background:#769656;color:#172514}
+.chess-board[data-theme="blue"] .chess-square.light{background:#dcecff;color:#172c48}
+.chess-board[data-theme="blue"] .chess-square.dark{background:#648db8;color:#101d31}
+.chess-board[data-theme="wood"] .chess-square.light{background:#e8c99b;color:#49301b}
+.chess-board[data-theme="wood"] .chess-square.dark{background:#9b633d;color:#28180f}
+.chess-board[data-theme="purple"] .chess-square.light{background:#eadcf5;color:#38234d}
+.chess-board[data-theme="purple"] .chess-square.dark{background:#8965a8;color:#21142d}
+.chess-board[data-theme="pink"] .chess-square.light{background:#ffe0e8;color:#512536}
+.chess-board[data-theme="pink"] .chess-square.dark{background:#c77d98;color:#351622}
+.photo-upload-label{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid #3b5272;border-radius:10px;background:#1b2b44;color:#e5efff;font-size:13px;font-weight:700;cursor:pointer}
+.photo-upload-label:hover{background:#263c5c}
+@media(max-width:520px){.photo-upload-label,#remove-board-photo{width:100%;text-align:center}}
