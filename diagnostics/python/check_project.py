@@ -66,7 +66,7 @@ def check_html() -> None:
 def check_javascript() -> None:
     # $() is querySelector (one element); $$() is querySelectorAll (many elements).
     single_element_collection = re.compile(
-        r'(?:\$|document\s*\.\s*querySelector)\s*\([^)]*\)\s*\.\s*(?:forEach|map|filter)\s*\('
+        r'(?<!\$)(?:\$|document\s*\.\s*querySelector)\s*\([^)]*\)\s*\.\s*(?:forEach|map|filter)\s*\('
     )
     for relative in JS_FILES:
         file = ROOT / relative
