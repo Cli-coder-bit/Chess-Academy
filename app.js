@@ -11,7 +11,31 @@ function showView(name){
 $$(".tab").forEach(btn=>btn.addEventListener("click",()=>showView(btn.dataset.view)));
 const homeBrand=$(".brand");
 if(homeBrand)homeBrand.addEventListener("click",event=>{event.preventDefault();showView("academy");});
-$$("[data-view-jump]").forEach(btn=>btn.addEventListener("click",()=>{showView(btn.dataset.viewJump);if(btn.dataset.scrollTarget)setTimeout(()=>document.getElementById(btn.dataset.scrollTarget)?.scrollIntoView({behavior:"smooth",block:"start"}),0);}));
+let clickAudioContext=null;
+function playProfileClickSound(){
+  try{
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextClass)return;
+    clickAudioContext=clickAudioContext||new AudioContextClass();
+    if(clickAudioContext.state==="suspended")clickAudioContext.resume();
+    const now=clickAudioContext.currentTime;
+    const oscillator=clickAudioContext.createOscillator();
+    const gain=clickAudioContext.createGain();
+    oscillator.type="sine";
+    oscillator.frequency.setValueAtTime(760,now);
+    gain.gain.setValueAtTime(0.035,now);
+    gain.gain.exponentialRampToValueAtTime(0.001,now+0.055);
+    oscillator.connect(gain);
+    gain.connect(clickAudioContext.destination);
+    oscillator.start(now);
+    oscillator.stop(now+0.06);
+  }catch(error){}
+}
+$("[data-view-jump]").forEach(btn=>btn.addEventListener("click",()=>{
+  if(btn.classList.contains("card-profile"))playProfileClickSound();
+  showView(btn.dataset.viewJump);
+  if(btn.dataset.scrollTarget)setTimeout(()=>document.getElementById(btn.dataset.scrollTarget)?.scrollIntoView({behavior:"smooth",block:"start"}),0);
+}));
 $$("[data-message]").forEach(btn=>btn.addEventListener("click",()=>toast(btn.dataset.message)));
 
 const STORAGE_KEY="chess_academy_profile_v1";
