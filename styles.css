@@ -1,10 +1,8 @@
 :root{color-scheme:dark;--bg:#0b1120;--panel:#131d31;--panel2:#19263d;--line:#2b3a54;--text:#edf3ff;--muted:#a3b2ca;--blue:#6da7ff;--green:#73d6a0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 0%,#1b2c4b 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1120px)/2));background:#0b1120eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.brand{display:flex;gap:10px;align-items:center;color:var(--text);font-size:19px;font-weight:800;text-decoration:none}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#27436d;color:#fff;font-size:23px}.brand-accent{color:var(--blue)}.top-actions{display:flex;gap:9px;align-items:center}.online-dot{width:8px;height:8px;border-radius:50%;background:var(--green)}.shell{width:min(1120px,calc(100% - 36px));margin:34px auto 70px}.hero{padding:36px 40px;border:1px solid #314766;border-radius:24px;background:linear-gradient(120deg,#1b3152,#15233a 65%,#21395c);display:flex;align-items:center;justify-content:space-between;overflow:hidden}.eyebrow{font-size:11px;letter-spacing:1.7px;font-weight:800;color:#92baff;margin:0 0 8px}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.1;margin:0}.hero h1 span{color:#8fbdff}.hero-copy,.lead{color:#c3d0e4;max-width:640px;margin:14px 0 0}.hero-piece{font-size:110px;line-height:1;color:#c4d9ff;opacity:.85;text-shadow:0 10px 35px #061020}.tabs{display:flex;gap:8px;overflow-x:auto;padding:20px 0 16px;border-bottom:1px solid var(--line)}button{font:inherit;cursor:pointer}.tab{white-space:nowrap;background:transparent;color:var(--muted);border:1px solid transparent;padding:10px 15px;border-radius:12px}.tab:hover,.tab.active{background:#1b2d49;color:white;border-color:#38577f}.view{display:none;padding-top:28px}.view.active{display:block}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}.section-heading h2{margin:0;font-size:25px}.pill{display:inline-flex;align-items:center;border:1px solid #3c5374;background:#1a2b45;color:#c9dcff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;white-space:nowrap}.pill.green{border-color:#27634b;background:#143728;color:#9be7bd}.feature-grid,.coach-grid,.copilot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.feature-card,.coach-card{border:1px solid var(--line);background:linear-gradient(145deg,var(--panel),#101a2b);border-radius:17px;padding:21px}.feature-icon{font-size:28px;margin-bottom:8px}.feature-card h3,.coach-card h3{margin:0 0 7px;font-size:18px}.feature-card p,.coach-card p{color:var(--muted);font-size:14px;margin:0 0 15px}.primary,.secondary{border-radius:10px;padding:10px 15px;font-weight:750;border:1px solid transparent}.primary{background:#79aaff;color:#081426}.primary:hover{background:#a1c5ff}.secondary{background:#1b2b44;border-color:#3b5272;color:#e5efff}.secondary:hover{background:#263c5c}.primary:disabled,.secondary:disabled{opacity:.45;cursor:not-allowed}.notice{margin:19px 0;padding:16px 18px;background:#17283a;border:1px solid #31516a;border-radius:14px;color:#c6d6e8;display:flex;gap:9px;flex-direction:column;font-size:14px}.notice strong{color:#a7d9ff}.notice.compact{font-size:13px}.profile-strip{display:flex;align-items:center;gap:13px;padding:17px;border:1px solid var(--line);border-radius:15px;background:#111b2c}.avatar{width:45px;height:45px;display:grid;place-items:center;border-radius:13px;background:#273e61;font-size:25px}.profile-info{display:flex;flex-direction:column;flex:1}.muted{color:var(--muted)}.small{font-size:12px}.small-button{padding:7px 11px}.coach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coach-card{display:flex;gap:15px;align-items:flex-start}.coach-avatar{flex:0 0 66px;height:66px;display:grid;place-items:center;border-radius:18px;font-size:32px;background:#24395b}.magnus{background:#1c4774}.laser{background:#442b3a}.kit{background:#34503e}.marco{background:#4b4439}.unga{background:#51432c}.coach-card p{margin-bottom:5px}.coach-card .elo{color:#8fbaff;font-weight:750}.field-label{display:block;margin:10px 0 7px;color:var(--muted);font-size:13px}.text-input{width:min(100%,390px);background:#0e1929;border:1px solid #3b506d;border-radius:10px;padding:12px 14px;color:white;font:inherit;outline:none}.text-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #6da7ff25}.nation-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px;margin:16px 0}.nation{display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:#131f32;color:var(--text);text-align:left}.nation:hover,.nation.selected{border-color:#80b3ff;background:#1b3150}.nation small{margin-left:auto;color:var(--muted);font-size:10px}.blue-cover{width:29px;height:20px;background:#2476d2;color:white;border-radius:3px;display:grid;place-items:center;font-size:8px;font-weight:900;letter-spacing:.5px}.permission-card{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:20px;border:1px solid #38577b;border-radius:17px;background:#152640;margin-top:20px}.permission-icon{font-size:34px}.permission-copy{flex:1;min-width:220px}.permission-copy h3{margin:0 0 5px}.permission-copy p{margin:0;color:var(--muted);font-size:13px}.screen-preview{width:100%;max-height:430px;object-fit:contain;background:#05080e;border:1px solid var(--line);border-radius:14px;margin-top:16px}.search-input{width:100%;max-width:100%}footer{border-top:1px solid var(--line);padding:22px max(22px,calc((100vw - 1120px)/2));display:flex;justify-content:space-between;gap:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e6efff;color:#10203a;padding:11px 16px;border-radius:11px;box-shadow:0 8px 30px #0008;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:720px){.topbar{padding:0 16px}.top-actions{display:none}.shell{width:calc(100% - 24px);margin-top:18px}.hero{padding:25px 22px}.hero-piece{font-size:76px}.feature-grid,.copilot-grid,.coach-grid{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column}.permission-card{align-items:flex-start}.permission-card button{width:100%}footer{padding:18px 14px;flex-direction:column}}
 /* Optional user-provided coach portraits. */
 .coach-avatar{position:relative;overflow:hidden}.coach-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
-
 /* Shared covered flag image for Russia and Belarus. */
 .nation-flag{width:29px;height:20px;object-fit:cover;border-radius:3px;flex:0 0 29px}
-
 /* Coach challenge dialogue panel */
 .challenge-coach{margin-top:8px;padding:8px 11px;font-size:12px}
 .challenge-panel{margin:22px 0;padding:20px;border:1px solid #45658c;border-radius:18px;background:linear-gradient(145deg,#172b47,#101a2b)}
@@ -15,8 +13,6 @@
 .challenge-events{display:flex;gap:9px;flex-wrap:wrap}
 .challenge-events button{font-size:13px}
 @media(max-width:720px){.challenge-heading{align-items:flex-start;flex-direction:column}.challenge-events button{flex:1 1 45%}}
-
-
 /* Interactive 8x8 board and game controls */
 .chess-game{margin-top:20px;padding:18px;border:1px solid #3b5578;border-radius:17px;background:#0d1929}
 .chess-game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
@@ -42,7 +38,6 @@
   .chess-controls button{flex:1 1 42%}
   .chess-game-top{align-items:flex-start;flex-direction:column}
 }
-
 /* Achievement badges */
 .achievement-section{margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:16px;background:#111b2c}
 .achievement-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
@@ -56,34 +51,17 @@
 .achievement-card.unlocked{border-color:#47765f;background:#142b25}
 .achievement-card.unlocked .achievement-icon{background:#1d4936}
 @media(max-width:520px){.achievement-section{padding:14px}.achievement-heading{align-items:flex-start;flex-direction:column}}
-
 /* Chessboard color themes */
 .board-theme-control{width:min(100%,560px);margin:0 auto 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .board-theme-control label{font-size:13px;font-weight:750;color:#cbd9ed}
 .board-theme-control .text-input{width:auto;min-width:170px;padding:8px 11px}
-.chess-board[data-theme="classic"] .chess-square.light{background:#e8dfc9;color:#202b3c}
-.chess-board[data-theme="classic"] .chess-square.dark{background:#7794a8;color:#101a28}
-.chess-board[data-theme="green"] .chess-square.light{background:#eeeed2;color:#253321}
-.chess-board[data-theme="green"] .chess-square.dark{background:#769656;color:#172514}
-.chess-board[data-theme="blue"] .chess-square.light{background:#dcecff;color:#172c48}
-.chess-board[data-theme="blue"] .chess-square.dark{background:#648db8;color:#101d31}
-.chess-board[data-theme="wood"] .chess-square.light{background:#e8c99b;color:#49301b}
-.chess-board[data-theme="wood"] .chess-square.dark{background:#9b633d;color:#28180f}
-.chess-board[data-theme="purple"] .chess-square.light{background:#eadcf5;color:#38234d}
-.chess-board[data-theme="purple"] .chess-square.dark{background:#8965a8;color:#21142d}
-.chess-board[data-theme="pink"] .chess-square.light{background:#ffe0e8;color:#512536}
-.chess-board[data-theme="pink"] .chess-square.dark{background:#c77d98;color:#351622}
+.board-theme-control .photo-upload-label{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid #3b5272;border-radius:10px;background:#1b2b44;color:#e5efff;font-size:13px;font-weight:700;cursor:pointer}
+.board-theme-control .photo-upload-label:hover{background:#263c5c}
+.board-photo-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 @media(max-width:520px){.board-theme-control{align-items:flex-start;flex-direction:column;gap:6px}.board-theme-control .text-input{width:100%}}
-
 /* User-selected photo background for the chessboard. */
 .chess-board[data-theme="custom"] .chess-square.light{background:rgba(255,255,255,.58);color:#182235}
 .chess-board[data-theme="custom"] .chess-square.dark{background:rgba(20,30,48,.48);color:#fff}
-.photo-upload-label{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid #3b5272;border-radius:10px;background:#1b2b44;color:#e5efff;font-size:13px;font-weight:700;cursor:pointer}
-.photo-upload-label:hover{background:#263c5c}
-.board-photo-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-@media(max-width:520px){.photo-upload-label,#remove-board-photo{width:100%;text-align:center}}
-
-
 /* Home redesign inspired by the supplied mockup */
 :root{color-scheme:light}
 body{background:#666;color:#fff;min-height:100vh}
@@ -116,23 +94,20 @@ body{background:#666;color:#fff;min-height:100vh}
 .bottom-nav-item.coach-nav{font-size:13px;text-align:center}
 @media(min-width:721px){.shell{margin-top:30px}.home-menu{gap:20px}.bottom-nav{left:50%;right:auto;width:min(500px,100%);transform:translateX(-50%);border-radius:16px 16px 0 0}}
 @media(max-width:520px){.topbar{padding:18px 20px}.shell{width:calc(100% - 50px);margin-top:14px}.home-menu{gap:18px}.bottom-nav{min-height:46px}.view{padding-top:22px}}
-
 /* Compact bottom navigation: fixed height on all screen sizes. */
 footer.bottom-nav{height:48px!important;min-height:48px!important;max-height:48px!important;padding:2px 10px!important;box-sizing:border-box!important;overflow:hidden;}
 footer.bottom-nav .bottom-nav-item{height:36px!important;min-height:36px!important;padding:0 8px!important;margin:0!important;}
 @media(max-width:520px){footer.bottom-nav{height:48px!important;min-height:48px!important;max-height:48px!important;padding:2px 10px!important;}}
-
-
 /* Definitive compact mobile bottom bar */
 footer.bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;padding:0 6px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:space-around!important;gap:2px!important;overflow:hidden!important;box-sizing:border-box!important;border-radius:0!important;}
 footer.bottom-nav .bottom-nav-item{height:30px!important;min-height:30px!important;max-height:30px!important;padding:0 5px!important;margin:0!important;line-height:1!important;font-size:20px!important;}
 footer.bottom-nav .bottom-nav-item.coach-nav{font-size:10px!important;line-height:1!important;}
-
 /* Fix: the global mobile footer rule was forcing every footer into a column. */
 @media(max-width:720px){footer.bottom-nav{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-around!important;}}
-
 /* Coach scelto: ritratto personale nella navigazione fissa */
 .coach-card.coach-selected{border-color:#79aaff;box-shadow:0 0 0 2px #79aaff25}
 .coach-nav.has-coach{min-width:42px;width:42px;height:34px;padding:2px;overflow:hidden}
 .coach-nav-avatar{display:block;width:30px;height:30px;object-fit:cover;border-radius:50%;border:2px solid #9bc2ff}
 .coach-nav-fallback{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#294568;border:2px solid #9bc2ff;font-size:19px}
+/* FIX DESKTOP: keep the bottom navigation full-width on every screen size. */
+@media(min-width:721px){footer.bottom-nav{left:0!important;right:0!important;width:100%!important;transform:none!important;border-radius:0!important;}}
