@@ -1,4 +1,4 @@
-const CACHE_NAME = "chess-academy-pwa-v15";
+const CACHE_NAME = "chess-academy-pwa-v16";
 const APP_SHELL = [
   "./",
   "./index.html",
