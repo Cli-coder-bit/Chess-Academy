@@ -1,1 +1,19 @@
-name: Chess Academy diagnostics\n\non:\n  push:\n  pull_request:\n  workflow_dispatch:\n\njobs:\n  python-diagnostics:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v4\n      - name: Set up Python\n        uses: actions/setup-python@v5\n        with:\n          python-version: '3.x'\n      - name: Run static diagnostics\n        run: python diagnostics/python/check_project.py\n
+name: Chess Academy diagnostics
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python-diagnostics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Run static diagnostics
+        run: python diagnostics/python/check_project.py
