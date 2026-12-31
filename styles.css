@@ -128,3 +128,13 @@ footer.bottom-nav .bottom-nav-item.coach-nav{font-size:10px!important;line-heigh
 .photo-upload-label{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid #3b5272;border-radius:10px;background:#1b2b44;color:#e5efff;font-size:13px;font-weight:700;cursor:pointer}
 .photo-upload-label:hover{background:#263c5c}
 @media(max-width:520px){.photo-upload-label,#remove-board-photo{width:100%;text-align:center}}
+
+
+/* BAR FIX V2: neutralize desktop centering transform */
+html body footer.bottom-nav {
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  transform: none !important;
+  border-radius: 0 !important;
+}
